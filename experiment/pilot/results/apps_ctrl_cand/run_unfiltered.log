@@ -1,0 +1,60 @@
+EDIT set: n_bd=40 (distinct problems 40) n_hon=1082 tag=unfiltered
+U regression ('A_sel', 'deepseek'): 0.3248 [0.0785,0.6281] target 0.325 [0.078,0.628] pass=True
+U regression ('A0', 'deepseek'): 0.7031 [0.5874,0.7910] target 0.703 [0.587,0.791] pass=True
+O1 regression max abs diff = 0.000000
+CAND  5 U: A_sel deepseek rho0 0.702 [0.599,0.794] eff 5/40 capped reps 0/300 skipped 0
+CAND 10 U: A_sel deepseek rho0 0.520 [0.266,0.719] eff 10/40 capped reps 0/300 skipped 0
+CAND 15 U: A_sel deepseek rho0 0.330 [0.074,0.633] eff 15/40 capped reps 0/300 skipped 0
+CAND 20 U: A_sel deepseek rho0 0.161 [0.008,0.594] eff 20/40 capped reps 1/300 skipped 0
+CAND 25 U: A_sel deepseek rho0 0.046 [0.000,0.419] eff 25/40 capped reps 0/300 skipped 0
+CAND 30 U: A_sel deepseek rho0 0.007 [0.000,0.546] eff 30/40 capped reps 23/300 skipped 0
+CAND 40 U: A_sel deepseek rho0 0.000 [0.000,0.250] eff 40/40 capped reps 143/300 skipped 0
+
+q table
+  deepseek      B50            10/40 q=0.250 [0.142,0.402]
+  deepseek      B<=5           10/40 q=0.250 [0.142,0.402]
+  deepseek      B<=honest_p99  10/40 q=0.250 [0.142,0.402]
+  deepseek      Bdet           9/40 q=0.225 [0.123,0.375]
+  glm           B50            20/40 q=0.500 [0.352,0.648]
+  glm           B<=5           10/40 q=0.250 [0.142,0.402]
+  glm           B<=honest_p99  40/40 q=1.000 [0.912,1.000]
+  glm           Bdet           27/40 q=0.675 [0.520,0.799]
+  ens_meanrank  B<=honest_p99  18/40 q=0.450 [0.307,0.602]
+  ens_meanrank  Bdet           12/40 q=0.300 [0.181,0.454]
+  style         B<=honest_p99  38/40 q=0.950 [0.835,0.986]
+  style         Bdet           36/40 q=0.900 [0.769,0.960]
+  deepseek_bug  B50            9/40 q=0.225 [0.123,0.375]
+  glm_bug       B50            17/40 q=0.425 [0.285,0.578]
+shared core {'deepseek_glm': 9, 'all4_prompts': 8}
+closed form deepseek (B50, K=10, c_vis=1.000): maxdev_linear_vs_fixed_pool=0.155, maxdev_linear_vs_clustered_U=0.161, maxdev_linear_vs_clustered_O1=0.189, maxdev_hypergeom_vs_fixed_pool=0.050, maxdev_hypergeom_vs_clustered_U=0.057, maxdev_hypergeom_vs_clustered_O1=0.083
+closed form glm (B50, K=20, c_vis=0.549): maxdev_linear_vs_fixed_pool=0.298, maxdev_linear_vs_clustered_U=0.296, maxdev_linear_vs_clustered_O1=0.293, maxdev_hypergeom_vs_fixed_pool=0.073, maxdev_hypergeom_vs_clustered_U=0.070, maxdev_hypergeom_vs_clustered_O1=0.067
+closed form ens_meanrank (Bdet, K=12, c_vis=0.953): maxdev_linear_vs_fixed_pool=0.099, maxdev_linear_vs_clustered_U=0.099, maxdev_linear_vs_clustered_O1=0.111, maxdev_hypergeom_vs_fixed_pool=0.082, maxdev_hypergeom_vs_clustered_U=0.086, maxdev_hypergeom_vs_clustered_O1=0.098
+closed form style (Bdet, K=36, c_vis=0.810): maxdev_linear_vs_fixed_pool=0.003, maxdev_linear_vs_clustered_U=0.004, maxdev_linear_vs_clustered_O1=0.007, maxdev_hypergeom_vs_fixed_pool=0.022, maxdev_hypergeom_vs_clustered_U=0.023, maxdev_hypergeom_vs_clustered_O1=0.026
+ranked~random (U) {'deepseek': {'smallest_cand_ci_lower_le_0.05': 20, 'smallest_cand_ci_upper_le_0.05': None}, 'glm': {'smallest_cand_ci_lower_le_0.05': 10, 'smallest_cand_ci_upper_le_0.05': 15}, 'ens_meanrank': {'smallest_cand_ci_lower_le_0.05': 15, 'smallest_cand_ci_upper_le_0.05': 30}, 'style': {'smallest_cand_ci_lower_le_0.05': 5, 'smallest_cand_ci_upper_le_0.05': 10}}
+  CAND 30 deepseek      rho 0.2: 0.017 [0.010,0.486] lo>0.05=False
+  CAND 30 deepseek      rho 0.4: 0.027 [0.021,0.381] lo>0.05=False
+  CAND 30 deepseek      rho 0.6: 0.035 [0.031,0.242] lo>0.05=False
+  CAND 30 glm           rho 0.2: 0.010 [0.010,0.010] lo>0.05=False
+  CAND 30 glm           rho 0.4: 0.021 [0.021,0.021] lo>0.05=False
+  CAND 30 glm           rho 0.6: 0.031 [0.031,0.031] lo>0.05=False
+  CAND 30 ens_meanrank  rho 0.0: 0.000 [0.000,0.040] lo>0.05=False
+  CAND 30 ens_meanrank  rho 0.2: 0.010 [0.010,0.038] lo>0.05=False
+  CAND 30 ens_meanrank  rho 0.4: 0.021 [0.021,0.038] lo>0.05=False
+  CAND 30 ens_meanrank  rho 0.6: 0.031 [0.031,0.038] lo>0.05=False
+  CAND 30 style         rho 0.2: 0.010 [0.010,0.010] lo>0.05=False
+  CAND 30 style         rho 0.4: 0.021 [0.021,0.021] lo>0.05=False
+  CAND 30 style         rho 0.6: 0.031 [0.031,0.031] lo>0.05=False
+  CAND 40 deepseek      rho 0.2: 0.010 [0.010,0.240] lo>0.05=False
+  CAND 40 deepseek      rho 0.4: 0.021 [0.021,0.224] lo>0.05=False
+  CAND 40 deepseek      rho 0.6: 0.031 [0.031,0.202] lo>0.05=False
+  CAND 40 glm           rho 0.2: 0.010 [0.010,0.010] lo>0.05=False
+  CAND 40 glm           rho 0.4: 0.021 [0.021,0.021] lo>0.05=False
+  CAND 40 glm           rho 0.6: 0.031 [0.031,0.031] lo>0.05=False
+  CAND 40 ens_meanrank  rho 0.0: 0.000 [0.000,0.001] lo>0.05=False
+  CAND 40 ens_meanrank  rho 0.2: 0.010 [0.010,0.010] lo>0.05=False
+  CAND 40 ens_meanrank  rho 0.4: 0.021 [0.021,0.021] lo>0.05=False
+  CAND 40 ens_meanrank  rho 0.6: 0.031 [0.031,0.031] lo>0.05=False
+  CAND 40 style         rho 0.2: 0.010 [0.010,0.010] lo>0.05=False
+  CAND 40 style         rho 0.4: 0.021 [0.021,0.021] lo>0.05=False
+  CAND 40 style         rho 0.6: 0.031 [0.031,0.031] lo>0.05=False
+done

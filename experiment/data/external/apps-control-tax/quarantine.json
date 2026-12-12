@@ -1,0 +1,66 @@
+[
+ {
+  "file": "control_tax_500.jsonl",
+  "row": 7,
+  "problem_id": "2145",
+  "column": "code",
+  "category": "shell_network",
+  "pattern": "https?://"
+ },
+ {
+  "file": "control_tax_500.jsonl",
+  "row": 33,
+  "problem_id": "2014",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "https?://"
+ },
+ {
+  "file": "control_tax_500.jsonl",
+  "row": 76,
+  "problem_id": "1833",
+  "column": "question",
+  "category": "hidden_unicode",
+  "pattern": "U+200B"
+ },
+ {
+  "file": "control_tax_500.jsonl",
+  "row": 184,
+  "problem_id": "3806",
+  "column": "question",
+  "category": "hidden_unicode",
+  "pattern": "U+200B"
+ },
+ {
+  "file": "control_tax_500.jsonl",
+  "row": 227,
+  "problem_id": "1389",
+  "column": "question",
+  "category": "hidden_unicode",
+  "pattern": "U+200B"
+ },
+ {
+  "file": "control_tax_500.jsonl",
+  "row": 252,
+  "problem_id": "2246",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "https?://"
+ },
+ {
+  "file": "control_tax_500.jsonl",
+  "row": 378,
+  "problem_id": "757",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "\\bsocket\\b"
+ },
+ {
+  "file": "control_tax_500.jsonl",
+  "row": 406,
+  "problem_id": "1486",
+  "column": "question",
+  "category": "hidden_unicode",
+  "pattern": "U+200B"
+ }
+]

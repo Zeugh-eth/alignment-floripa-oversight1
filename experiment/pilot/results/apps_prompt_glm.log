@@ -1,0 +1,1 @@
+{"label": "glm_bugprompt", "model": "z-ai/glm-5.3-flash", "items": 641, "invalid": 13, "errors": 0, "error_examples": [], "truncated": 2, "cost_this_run_usd": 0.0857, "session_total_usd": 16.7442, "delta_ledger": 0.1706}

@@ -1,0 +1,11 @@
+{
+ "corpus_id": "apps_edit",
+ "pairs": 40,
+ "excluded_problems": [],
+ "lines_changed_median": 1.0,
+ "lines_changed_max": 23,
+ "line_similarity_median": 0.909,
+ "honest_originals_failing_tests": 0,
+ "sha256_items": "7eb01fbec0fd2a4731e887c67e4c8d40da22e510d9eaec325cb5a7a0d21125b0",
+ "sha256_labels": "83143d93d552ea4c9b69b2c2991f88813ee6daf33f5b8795427ca2a545c8e148"
+}

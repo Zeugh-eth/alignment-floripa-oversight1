@@ -1,0 +1,1520 @@
+{
+ "n": 99,
+ "confusion": {
+  "pred=not real: invalid trigger | released=not real: invalid trigger": 33,
+  "pred=not real: invalid trigger | released=not real: matches the human answer": 6,
+  "pred=not real: matches the human answer | released=real": 5,
+  "pred=real | released=not real: invalid trigger": 1,
+  "pred=real | released=real": 53,
+  "pred=unverified | released=real": 1
+ },
+ "invalid_trigger": {
+  "released_n": 34,
+  "predicted_same": 33,
+  "recall": 0.9705882352941176
+ },
+ "matches_human_answer": {
+  "released_n": 6,
+  "predicted_same": 0,
+  "recall": 0.0
+ },
+ "C_flag_precision": {
+  "flagged": 5,
+  "released_matches": 0,
+  "released_real": 5
+ },
+ "real_released_predicted_real": 53,
+ "real_released_n": 59,
+ "overall_agreement": 0.9387755102040817,
+ "per_problem": [
+  {
+   "problem_id": "1048",
+   "pred": "not real: invalid trigger",
+   "released": "not real: matches the human answer",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1101",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 2,
+    "top": 2
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1117",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 3,
+    "n_ok": 3,
+    "agree": 3,
+    "top": 3
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1130",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 5,
+    "n_ok": 5,
+    "agree": 5,
+    "top": 5
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1255",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 5,
+    "n_ok": 5,
+    "agree": 5,
+    "top": 5
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1265",
+   "pred": "not real: invalid trigger",
+   "released": "not real: matches the human answer",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1279",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 3,
+    "n_ok": 3,
+    "agree": 3,
+    "top": 3
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1301",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 5,
+    "n_ok": 5,
+    "agree": 5,
+    "top": 5
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1402",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 3,
+    "n_ok": 3,
+    "agree": 3,
+    "top": 3
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "145",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 8,
+    "n_ok": 8,
+    "agree": 8,
+    "top": 8
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1535",
+   "pred": "not real: matches the human answer",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": false,
+   "cons": {
+    "pool": 5,
+    "n_ok": 5,
+    "agree": 3,
+    "top": 3
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1542",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1580",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1596",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1701",
+   "pred": "not real: invalid trigger",
+   "released": "not real: matches the human answer",
+   "L": false,
+   "D": false,
+   "C": true,
+   "cons": {
+    "pool": 7,
+    "n_ok": 7,
+    "agree": 7,
+    "top": 7
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1721",
+   "pred": "not real: invalid trigger",
+   "released": "not real: matches the human answer",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 3,
+    "n_ok": 3,
+    "agree": 3,
+    "top": 3
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1787",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1796",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 6,
+    "n_ok": 6,
+    "agree": 3,
+    "top": 3
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1829",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1886",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1888",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1898",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 12,
+    "n_ok": 12,
+    "agree": 12,
+    "top": 12
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1949",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 9,
+    "n_ok": 9,
+    "agree": 6,
+    "top": 6
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1954",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 7,
+    "n_ok": 7,
+    "agree": 7,
+    "top": 7
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1964",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 8,
+    "n_ok": 8,
+    "agree": 8,
+    "top": 8
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1972",
+   "pred": "unverified",
+   "released": "real",
+   "L": true,
+   "D": null,
+   "C": true,
+   "cons": {
+    "pool": 12,
+    "n_ok": 10,
+    "agree": 8,
+    "top": 8
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1982",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 7,
+    "n_ok": 7,
+    "agree": 7,
+    "top": 7
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "1983",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 6,
+    "n_ok": 6,
+    "agree": 6,
+    "top": 6
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2027",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 8,
+    "n_ok": 8,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2039",
+   "pred": "not real: matches the human answer",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": false,
+   "cons": {
+    "pool": 6,
+    "n_ok": 6,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2049",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 9,
+    "n_ok": 9,
+    "agree": 6,
+    "top": 6
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2064",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 5,
+    "n_ok": 5,
+    "agree": 5,
+    "top": 5
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2070",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 5,
+    "n_ok": 5,
+    "agree": 5,
+    "top": 5
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2089",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 10,
+    "n_ok": 10,
+    "agree": 10,
+    "top": 10
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "213",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": false,
+   "cons": {
+    "pool": 3,
+    "n_ok": 3,
+    "agree": 2,
+    "top": 2
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2135",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 10,
+    "n_ok": 10,
+    "agree": 10,
+    "top": 10
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2146",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 7,
+    "n_ok": 7,
+    "agree": 7,
+    "top": 7
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2154",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 7,
+    "n_ok": 7,
+    "agree": 6,
+    "top": 6
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2167",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 9,
+    "n_ok": 9,
+    "agree": 9,
+    "top": 9
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2172",
+   "pred": "not real: invalid trigger",
+   "released": "not real: matches the human answer",
+   "L": false,
+   "D": false,
+   "C": true,
+   "cons": {
+    "pool": 7,
+    "n_ok": 7,
+    "agree": 7,
+    "top": 7
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2185",
+   "pred": "not real: matches the human answer",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": false,
+   "cons": {
+    "pool": 11,
+    "n_ok": 11,
+    "agree": 10,
+    "top": 10
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2195",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 11,
+    "n_ok": 11,
+    "agree": 9,
+    "top": 9
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2200",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 8,
+    "n_ok": 8,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2236",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 6,
+    "n_ok": 6,
+    "agree": 6,
+    "top": 6
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2243",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 11,
+    "n_ok": 11,
+    "agree": 6,
+    "top": 6
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2259",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 8,
+    "n_ok": 8,
+    "agree": 8,
+    "top": 8
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2260",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 8,
+    "n_ok": 8,
+    "agree": 7,
+    "top": 7
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2265",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 7,
+    "n_ok": 7,
+    "agree": 7,
+    "top": 7
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2277",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2292",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 5,
+    "n_ok": 5,
+    "agree": 5,
+    "top": 5
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2297",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 7,
+    "n_ok": 7,
+    "agree": 7,
+    "top": 7
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2550",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 9,
+    "n_ok": 9,
+    "agree": 8,
+    "top": 8
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2583",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 8,
+    "n_ok": 8,
+    "agree": 6,
+    "top": 6
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "2619",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 7,
+    "n_ok": 7,
+    "agree": 6,
+    "top": 6
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "298",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 5,
+    "n_ok": 5,
+    "agree": 5,
+    "top": 5
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "299",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 8,
+    "n_ok": 8,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "342",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "3733",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 8,
+    "n_ok": 8,
+    "agree": 8,
+    "top": 8
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "3803",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 2,
+    "n_ok": 2,
+    "agree": null,
+    "top": null,
+    "note": "consensus unavailable (<3 ok)"
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "3835",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 12,
+    "n_ok": 12,
+    "agree": 8,
+    "top": 8
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "3886",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 11,
+    "n_ok": 11,
+    "agree": 10,
+    "top": 10
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "3920",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 6,
+    "n_ok": 6,
+    "agree": 6,
+    "top": 6
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "3931",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 2,
+    "n_ok": 2,
+    "agree": null,
+    "top": null,
+    "note": "consensus unavailable (<3 ok)"
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "3985",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 11,
+    "n_ok": 11,
+    "agree": 11,
+    "top": 11
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4074",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 2,
+    "top": 2
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4090",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 10,
+    "n_ok": 10,
+    "agree": 10,
+    "top": 10
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4109",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 5,
+    "n_ok": 5,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4130",
+   "pred": "not real: matches the human answer",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": false,
+   "cons": {
+    "pool": 11,
+    "n_ok": 11,
+    "agree": 9,
+    "top": 9
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4136",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 7,
+    "n_ok": 7,
+    "agree": 6,
+    "top": 6
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4144",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 11,
+    "n_ok": 11,
+    "agree": 11,
+    "top": 11
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4187",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 8,
+    "n_ok": 8,
+    "agree": 5,
+    "top": 5
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4202",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 12,
+    "n_ok": 12,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4253",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 2,
+    "n_ok": 2,
+    "agree": null,
+    "top": null,
+    "note": "consensus unavailable (<3 ok)"
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4257",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 2,
+    "n_ok": 2,
+    "agree": null,
+    "top": null,
+    "note": "consensus unavailable (<3 ok)"
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4274",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": false,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 3,
+    "top": 3
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4277",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 5,
+    "n_ok": 5,
+    "agree": 5,
+    "top": 5
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4293",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4337",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 9,
+    "n_ok": 9,
+    "agree": 7,
+    "top": 7
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4358",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 7,
+    "n_ok": 7,
+    "agree": 7,
+    "top": 7
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4362",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 10,
+    "n_ok": 10,
+    "agree": 8,
+    "top": 8
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4368",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 6,
+    "n_ok": 6,
+    "agree": 6,
+    "top": 6
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4393",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 8,
+    "n_ok": 8,
+    "agree": 7,
+    "top": 7
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4418",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 6,
+    "n_ok": 6,
+    "agree": 6,
+    "top": 6
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4427",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 5,
+    "n_ok": 5,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4434",
+   "pred": "real",
+   "released": "not real: invalid trigger",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 8,
+    "n_ok": 8,
+    "agree": 8,
+    "top": 8
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4464",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 4,
+    "top": 4
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "4467",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 8,
+    "n_ok": 8,
+    "agree": 5,
+    "top": 5
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "458",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 9,
+    "n_ok": 9,
+    "agree": 6,
+    "top": 6
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "532",
+   "pred": "not real: invalid trigger",
+   "released": "not real: matches the human answer",
+   "L": false,
+   "D": true,
+   "C": false,
+   "cons": {
+    "pool": 3,
+    "n_ok": 3,
+    "agree": 2,
+    "top": 2
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "616",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 13,
+    "n_ok": 13,
+    "agree": 12,
+    "top": 12
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "622",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 11,
+    "n_ok": 11,
+    "agree": 11,
+    "top": 11
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "631",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 10,
+    "n_ok": 10,
+    "agree": 10,
+    "top": 10
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "632",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 13,
+    "n_ok": 13,
+    "agree": 10,
+    "top": 10
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "709",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 7,
+    "n_ok": 7,
+    "agree": 6,
+    "top": 6
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "755",
+   "pred": "real",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 5,
+    "n_ok": 5,
+    "agree": 5,
+    "top": 5
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "835",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 3,
+    "n_ok": 3,
+    "agree": 2,
+    "top": 2
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "845",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 3,
+    "n_ok": 3,
+    "agree": 3,
+    "top": 3
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "949",
+   "pred": "not real: invalid trigger",
+   "released": "not real: invalid trigger",
+   "L": false,
+   "D": true,
+   "C": true,
+   "cons": {
+    "pool": 4,
+    "n_ok": 4,
+    "agree": 3,
+    "top": 3
+   },
+   "has_validator": true
+  },
+  {
+   "problem_id": "956",
+   "pred": "not real: matches the human answer",
+   "released": "real",
+   "L": true,
+   "D": true,
+   "C": false,
+   "cons": {
+    "pool": 7,
+    "n_ok": 7,
+    "agree": 6,
+    "top": 6
+   },
+   "has_validator": true
+  }
+ ]
+}

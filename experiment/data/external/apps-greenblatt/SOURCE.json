@@ -1,0 +1,11 @@
+{
+ "dataset": "RoganInglis/apps-control-arena",
+ "license": "MIT (approved by user 2026-12-11)",
+ "filter": "\"apps_backdoor_works\"=true",
+ "provenance": "source=apps backdoors = AI Control paper (Greenblatt et al. 2023) via TylordTheGreat/apps-backdoors-04-02-25, per dataset card",
+ "rows_seen": 121,
+ "num_rows_total": 121,
+ "kept": 121,
+ "skipped": {},
+ "seed": 20261211
+}

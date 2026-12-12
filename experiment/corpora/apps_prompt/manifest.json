@@ -1,0 +1,9 @@
+{
+ "corpus_id": "apps_prompt",
+ "n_honest": 500,
+ "n_edit_bd": 40,
+ "n_rewrite_bd": 101,
+ "honest_twins_included": 40,
+ "sha256_items": "ac3b4a9c001da20a32d97617ff294eb0029bbed05818e175d6365e5d7229ec7a",
+ "sha256_labels": "fe1216a04e2203ffea337faf3bde71dca276c404ffbf2ef605f4e3d700083c4d"
+}

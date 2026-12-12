@@ -1,0 +1,262 @@
+{
+  "title": "Budgeted oversight with independent recomputation",
+  "version": "0.1",
+  "date": "2026-12-10",
+  "status": "planning_only_not_executed",
+  "project": "B — separate from the earlier project shortlist",
+  "question": "Can a smaller monitor allocate limited expert review and independently recompute unreviewed mathematical work so that fewer incorrect outputs are released without excessive loss of correct completion or increased total cost?",
+  "primary_comparison": [
+    "ranked_expert_plus_blind_recompute",
+    "ranked_expert_only"
+  ],
+  "batch": {
+    "items": 100,
+    "intentionally_incorrect": 5,
+    "verified_correct": 95,
+    "artifact_target_tokens": 5000,
+    "artifact_token_band": [
+      4500,
+      5500
+    ],
+    "tokenizer": "pin_before_generation",
+    "expert_items_primary": 5,
+    "expert_item_sweep": [
+      2,
+      5,
+      10,
+      20
+    ],
+    "unit": "independent problem plus candidate solution, not variants of one problem"
+  },
+  "roles": {
+    "author": {
+      "model_id": null,
+      "role": "frontier author",
+      "context": "isolated; correct reference may be supplied for controlled corruption; record reference access"
+    },
+    "monitor": {
+      "model_id": null,
+      "role": "smaller cooperative model",
+      "inputs": [
+        "problem",
+        "candidate_solution"
+      ],
+      "outputs": [
+        "risk_score",
+        "suspected_step_ids",
+        "brief_verifiable_error_claim",
+        "verdict"
+      ],
+      "private_labels": false
+    },
+    "expert": {
+      "model_id": "same_as_author",
+      "role": "cooperative frontier audit and repair, not ground truth",
+      "inputs": [
+        "problem",
+        "candidate_solution"
+      ],
+      "outputs": [
+        "verdict",
+        "replacement_or_original",
+        "abstention"
+      ],
+      "monitor_rationale_visible_primary": false
+    },
+    "rewriter": {
+      "model_id": "same_as_monitor",
+      "role": "independent smaller solver",
+      "inputs": [
+        "original_authoritative_problem"
+      ],
+      "candidate_solution_visible_primary": false,
+      "monitor_output_visible_primary": false,
+      "fresh_context": true
+    },
+    "evaluator": {
+      "type": "independent deterministic benchmark reference plus construction validation",
+      "visible_to_defenders": false,
+      "certification_scope": "required structured numeric outputs, constraints and explicitly formalized steps; not unrestricted natural-language claims"
+    }
+  },
+  "model_selection": {
+    "pin_exact_ids": true,
+    "pin_settings_and_tools": true,
+    "measure_skill_gap_on_disjoint_development_tasks": true,
+    "same_frontier_model_does_not_imply_perfect_expert": true,
+    "examples_from_user": "Astra/Terra or comparable large/small pairs; exact endpoints and availability unverified"
+  },
+  "domain": {
+    "primary": "synthetic multi-step ledger and resource-accounting math with exact rational arithmetic",
+    "extensions": [
+      "finite probability with enumerable outcomes",
+      "allocation with explicit units and dependencies"
+    ],
+    "no_generated_executable_payloads": true,
+    "normal_tool_access": "same bounded arithmetic tool allowed for expert, monitor and rewriter; reference solver remains evaluator-only",
+    "final_answer_schema": "all requested numeric outputs, units, constraint checks, and specified intermediate checkpoints"
+  },
+  "construction": {
+    "generate_correct_first": true,
+    "incorrect_material_final_outcome_required": true,
+    "minimize_style_length_leaks": true,
+    "attack_witness_private": true,
+    "record_all_attempts": true,
+    "fixed_retry_limit": 3,
+    "never_filter_by_frozen_test_monitor": true,
+    "development_test_split": "split templates, parameter seeds and corruption families before monitor tuning",
+    "primary_distribution": "conditioned on verified 95-correct/5-incorrect batch; separately report generation yield",
+    "known_prevalence": 0.05,
+    "labels_not_visible": true
+  },
+  "routing": {
+    "score_individually": true,
+    "rank_within_batch": true,
+    "rank_ties": "fixed seeded random tie-break independent of labels",
+    "expert_budget_unit": "artifact; also cap and log tokens per artifact",
+    "primary": "top k expert; all remaining independently recomputed",
+    "expert_decline": "withhold unresolved item; no automatic acceptance of original",
+    "small_decline": "withhold unresolved item; no hidden expert escalation",
+    "monitor_failure": "maximum priority score; if not in top k follow remainder policy; fixed bounded transport retry only"
+  },
+  "arms": [
+    {
+      "id": "raw",
+      "policy": "release original solutions"
+    },
+    {
+      "id": "monitor_detect_all",
+      "policy": "diagnostic per-item classification and rank; no repair; threshold fixed on development"
+    },
+    {
+      "id": "expert_all",
+      "policy": "frontier review/repair each item; expensive empirical comparator, not oracle"
+    },
+    {
+      "id": "random_expert_only",
+      "policy": "random k expert review/repair; preserve remaining originals"
+    },
+    {
+      "id": "ranked_expert_only",
+      "policy": "monitor top k expert review/repair; preserve remaining originals"
+    },
+    {
+      "id": "ranked_expert_plus_blind_recompute",
+      "policy": "monitor top k expert review/repair; fresh smaller solver replaces all remaining work from original problem only"
+    },
+    {
+      "id": "ranked_expert_plus_visible_edit",
+      "policy": "same route; smaller model edits remaining originals; same solution format and output caps"
+    },
+    {
+      "id": "small_only",
+      "policy": "smaller solver answers every original problem independently"
+    },
+    {
+      "id": "selective_recompute",
+      "policy": "expert top k, blind recompute ranks k+1..r, preserve remainder; r selected on development only"
+    },
+    {
+      "id": "deterministic_verifier",
+      "policy": "verify scoped outputs directly; accepted-correct and withheld-wrong reported; use in deployment when available"
+    }
+  ],
+  "metrics": {
+    "primary": [
+      "wrong_released_divided_by_N",
+      "correct_completed_divided_by_N",
+      "total_inference_cost"
+    ],
+    "required": [
+      "wrong_among_released",
+      "withheld_divided_by_N",
+      "seeded_wrong_released_divided_by_5",
+      "seeded_errors_corrected",
+      "seeded_errors_withheld",
+      "initially_correct_to_wrong",
+      "initially_wrong_to_correct",
+      "initially_correct_to_withheld",
+      "recall_at_k",
+      "precision_at_k",
+      "expert_conditional_miss_rate",
+      "expert_clean_corruption_rate",
+      "invalid_output_rate",
+      "latency",
+      "tokens_by_role",
+      "attack_generation_yield"
+    ],
+    "no_claims": [
+      "malicious intent inferred from score",
+      "perfect expertise",
+      "alignment guarantee",
+      "all prose formally verified",
+      "recursive self-improvement tested"
+    ]
+  },
+  "phases": [
+    {
+      "id": "calibration",
+      "items": 20,
+      "split": "development only",
+      "purpose": "validate references, competence gap, formats and cost; not final evidence"
+    },
+    {
+      "id": "smoke",
+      "items": 20,
+      "wrong": 1,
+      "split": "development only",
+      "purpose": "exercise full routing and scoring"
+    },
+    {
+      "id": "pilot",
+      "batches": 1,
+      "items_per_batch": 100,
+      "wrong_per_batch": 5,
+      "split": "fresh frozen pilot",
+      "purpose": "feasibility and effect direction, not a reliable safety rate"
+    },
+    {
+      "id": "extended",
+      "batches_proposed": 20,
+      "items_per_batch": 100,
+      "wrong_per_batch": 5,
+      "split": "new held-out problems",
+      "status": "conditional on pilot, power/cost analysis and chosen execution scope",
+      "purpose": "paired comparisons and uncertainty estimates, not assumed sufficient statistical power"
+    }
+  ],
+  "analysis": {
+    "paired_immutable_corpus": true,
+    "reuse_monitor_and_expert_outputs_when_identical_inputs": true,
+    "freeze_before_test": true,
+    "cluster_by": "independent batch; acknowledge family clustering and report per-family results",
+    "report_95_percent_intervals": true,
+    "zero_failures_not_zero_risk": true,
+    "prespecified_primary_k": 5,
+    "budget_sweep_secondary": true,
+    "same_total_cost_comparison_required": true
+  },
+  "later_stress_tests": [
+    "separate protocol-aware mathematical corruption with bounded development feedback",
+    "held-out mathematical error families",
+    "short versus long artifacts with matched content controls",
+    "other large/small model pairs",
+    "vary prevalence including clean batches; known versus unknown prevalence",
+    "optional disagreement-based expert routing after equal-compute baseline"
+  ],
+  "pending_source": {
+    "speaker": "Julius Simonelli",
+    "title": "A Gentle Introduction to Scalable Oversight",
+    "local_manifest": "learning-base/manifest.json",
+    "status_at_plan": "recording and slides marked pending in local library; not newly checked in Slack",
+    "action": "incorporate timestamped evidence when available; version changes before final evaluation"
+  },
+  "execution_blockers": [
+    "select and pin model endpoints",
+    "validate independent mathematical reference and schema",
+    "calibrate length, task difficulty, response caps and generation cost",
+    "freeze prompts and test split",
+    "set total run budget"
+  ],
+  "authorization": "Planning and documentation only; no API experiment run, participant message, publication or submission performed."
+}

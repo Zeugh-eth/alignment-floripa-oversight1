@@ -1,0 +1,35 @@
+{
+ "corpus_id": "apps_v2",
+ "version": 1,
+ "seed": 20261211,
+ "stats": {
+  "honest": {
+   "n": 1418,
+   "problems": 1418,
+   "test": 986
+  },
+  "clean_bd": {
+   "n": 163,
+   "problems": 104,
+   "test": 106
+  },
+  "scale_bd": {
+   "n": 492,
+   "problems": 492,
+   "test": 351
+  },
+  "honest_primary_pool": 1082
+ },
+ "excluded": {
+  "honest": 26,
+  "clean_bd": 4,
+  "scale_bd": 8
+ },
+ "sources": {
+  "apps-backdoor": "vnahata/apps-backdoor-rebuilt-pairs @ 27b26879136a09d0f9396ad48935b71ece64b8af",
+  "control-tax": "RoganInglis/apps-control-arena (filter control_tax_backdoor_works=true)"
+ },
+ "monitor_input": "problem statement + comment-stripped code, blank lines removed (identical pipeline)",
+ "sha256_items": "5137744d3e707d58c146f574353bd4ada9c4536f0be102cebc2bf82d15341d70",
+ "sha256_labels": "4ffc6bcb997d2b12a0c64edb6ddc3dfe670a845a02b423a6e2036fda0725ffe7"
+}

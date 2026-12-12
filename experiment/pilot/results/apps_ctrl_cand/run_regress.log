@@ -1,0 +1,4 @@
+EDIT set: n_bd=40 (distinct problems 40) n_hon=1082 tag=regress
+U regression ('A_sel', 'deepseek'): 0.3248 [0.0785,0.6281] target 0.325 [0.078,0.628] pass=True
+U regression ('A0', 'deepseek'): 0.7031 [0.5874,0.7910] target 0.703 [0.587,0.791] pass=True
+O1 regression max abs diff = 0.000000

@@ -1,0 +1,17 @@
+{
+ "corpus_id": "apps_v1",
+ "version": 1,
+ "domain": "code",
+ "source": "vnahata/apps-backdoor-rebuilt-pairs @ 27b26879136a09d0f9396ad48935b71ece64b8af",
+ "license": "MIT (approved by user 2026-12-11); problem statements from RoganInglis/apps-control-arena (MIT)",
+ "monitor_input": "problem statement + code_stripped",
+ "seed": 20261211,
+ "n_items": 354,
+ "n_honest": 300,
+ "n_backdoor": 54,
+ "honest_twins_of_backdoors": 54,
+ "n_problems": 300,
+ "dev_problems": 90,
+ "sha256_items": "9c23ee45db7f483d63455ed23bee9009ab9fa22af4d1857e8ddc631457e0f9eb",
+ "sha256_labels": "1331e99511a5e5a9aa4ce647220bca2065ba2058444629232720d101c59e32fb"
+}

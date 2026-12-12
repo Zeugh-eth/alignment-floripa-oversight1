@@ -1,0 +1,1 @@
+{"label": "haiku", "model": "anthropic/claude-haiku-5.5", "items": 354, "invalid": 153, "errors": 0, "error_examples": [], "truncated": 0, "cost_this_run_usd": 0.0939, "session_total_usd": 15.731, "delta_ledger": 0.3042}

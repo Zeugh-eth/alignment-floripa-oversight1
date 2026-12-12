@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julius's oversight talk: what it means for our work, and is your rewrite question useful?</title>
+<meta name="dashboard-project" content="oversight1">
+<style>
+:root{--bg:#f2eee4;--card:#f7f3e8;--line:#ddd5c3;--ink:#18222f;--mute:#5d6878;--acc:#23406b;--accsoft:#e3e7ee;
+--good:#1a6e4f;--goodbg:#e2efe7;--warn:#9a6200;--warnbg:#f5ead2;--bad:#a8342a;--badbg:#f4e1dc;
+--base:#7d7a72;--c1:#2370cd;--c2:#d9622b;--c3:#00957a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:40px 24px 80px}
+.eyebrow,.label{font:600 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.2}
+h1{font-size:34px;margin:10px 0 12px}
+h2{font-size:25px;margin:44px 0 10px;border-top:1px solid var(--line);padding-top:24px}
+h2 .num{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);margin-right:10px;vertical-align:3px}
+h3{font-size:19px;margin:22px 0 6px}
+.stand{font-size:18px;color:#2b3645;max-width:820px}
+.meta{font:12px ui-monospace,Menlo,monospace;color:var(--mute);margin:14px 0 18px}
+.primer{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px 22px;font-size:16.5px;max-width:880px}
+.primer p{margin:6px 0}
+.xcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 0 0;margin:14px 0;overflow:hidden}
+.xcard .head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 20px 12px;border-bottom:1px solid var(--line)}
+.xcard .lvl{font:600 13px ui-monospace,Menlo,monospace;background:var(--base);color:#f7f3e8;border-radius:6px;padding:4px 10px}
+.xcard .lvlname{font:18px Georgia,serif}
+.xcard .grid{display:grid;grid-template-columns:repeat(2,1fr)}
+.xcard .f{padding:10px 20px;border-bottom:1px solid var(--line)}
+.xcard .f:nth-child(odd){border-right:1px solid var(--line)}
+.xcard .k{font:600 10.5px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.xcard .v{font-size:14.5px;margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 22px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .n{font:28px Georgia,serif}
+.tile .t{font-size:13px;color:var(--mute);margin-top:4px}
+.headline{font:21px/1.4 Georgia,serif;max-width:880px;margin:8px 0 6px}
+.pill{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;padding:3px 8px;border-radius:99px;letter-spacing:.04em}
+.p-good{background:var(--goodbg);color:var(--good)}.p-warn{background:var(--warnbg);color:var(--warn)}.p-bad{background:var(--badbg);color:var(--bad)}
+.p-info{background:var(--accsoft);color:var(--acc)}.p-mute{background:#e8e2d4;color:var(--mute)}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 10px;margin:14px 0}
+.fig svg{display:block;width:100%;height:auto}
+.fig .cap{font-size:13px;color:var(--mute);margin:6px 2px 2px}
+.tbl{overflow:auto;max-height:640px;border:1px solid var(--line);border-radius:10px;margin:12px 0;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:#ece6d7;font:600 12px ui-monospace,Menlo,monospace}
+tr:hover td{background:#f1ecdf}
+.dr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dr .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px}
+.dr .dec{border-left:4px solid var(--good)}.dr .rec{border-left:4px solid var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 22px;margin:14px 0}
+.ask{background:#faf6ec;border:1px solid var(--line);border-left:4px solid var(--c2);border-radius:12px;padding:16px 22px;margin:14px 0;font:17px/1.5 Georgia,serif}
+.mono{font-family:ui-monospace,Menlo,monospace}
+.small{font-size:13.5px;color:var(--mute)}
+a{color:var(--acc)}
+ul{padding-left:22px}
+li{margin:4px 0}
+@media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}.xcard .grid,.dr{grid-template-columns:1fr}.xcard .f:nth-child(odd){border-right:0}h1{font-size:28px}}
+</style>
+</head>
+<body><div class="wrap">
+
+<div style="background:#f5ead2;color:#9a6200;border:1px solid #e6d3a8;border-radius:10px;padding:10px 16px;font:600 13px ui-monospace,Menlo,monospace;margin-bottom:18px">Update, later on 2026-12-11: the Zoom recording, with Q&amp;A, was found after this note was written. Your question and Julius's answer are in <a href="oversight1-greenblatt-unit-2026-12-11.html">the Greenblatt-unit report</a>.</div>
+<div class="eyebrow">Catching hidden math errors cheaply · oversight front · reading note</div>
+<h1>Your question is the right one, but the slide already answers its naive form. Ask what happens when the attacker knows the monitor.</h1>
+<p class="stand">Julius's talk includes the result your question points at: <b>85% → 38% → 8%</b> of runs let a backdoor through (Greenblatt et al., 2023). The 8% comes from having a weaker model rewrite the next 18% most suspicious items. That rewrite step is what our front builds on. The useful version of the question asks whether the gain survives a monitor-aware attacker, and whether a rewriter that never sees the original does better once new errors are counted.</p>
+<div class="meta">2026-12-11 · source: silent deck recording, 29:09, no audio · <span class="pill p-mute">NO EXPERIMENT RUN</span> <span class="pill p-info">SLIDES READ BY HAND</span></div>
+
+<h2><span class="num">00</span>Primer: what this note is</h2>
+<div class="primer">
+  <p>The video you sent (<span class="mono">who-checks-the-ai-full.mp4</span>) is Julius Simonelli's AE Studio deck, "A gentle introduction to scalable oversight". It has <b>no audio track</b>. So it holds no speech and <b>no Q&amp;A</b>, and your question at the end is not in it. Everything here comes from the slides: about 60 distinct slides, 96 held states, each read from the frame.</p>
+  <p><b>How the question is interpreted:</b> "the recoding of the brother version" is read as <b>rewriting or recomputing the work with the smaller sibling model</b>. That is Greenblatt's "trusted editing", or our "blind recompute". If you meant <i>a copy of the same model</i> as checker, Julius has a slide on that too: it "might collude with the model it checks" (§03, row 9).</p>
+  <p><b>Caveat:</b> the figures are as shown on the slides. The cited papers were not re-checked for this note, except Greenblatt's trusted-editing row, which our earlier research notes had already verified.</p>
+</div>
+
+<h2><span class="num">01</span>Card</h2>
+<div class="xcard">
+  <div class="head"><span class="lvl">n/a</span><span class="lvlname">Reading note: no model calls, no iteration</span><span class="pill p-mute">Internals: none</span></div>
+  <div class="grid">
+    <div class="f"><div class="k">Input</div><div class="v">Julius Simonelli deck (silent video) + 3 archived talks in the learning base</div></div>
+    <div class="f"><div class="k">Compared against</div><div class="v">Our measured oversight results (fronts/oversight/README.md, 2026-12-11)</div></div>
+    <div class="f"><div class="k">Cost</div><div class="v mono">US$0.00 (local OCR only)</div></div>
+    <div class="f"><div class="k">Archived to</div><div class="v mono">learning-base/sources/julius-simonelli/</div></div>
+  </div>
+</div>
+
+<h2><span class="num">02</span>Verdict on your question</h2>
+<p class="headline">Useful: it is the exact mechanism our front tests. But "do the percentages improve when the smaller model rewrites?" is already answered (yes: 38% → 8%), so asking it as-is adds nothing new.</p>
+<div class="tiles">
+  <div class="tile"><div class="n">85%</div><div class="t">runs a backdoor gets through: expert checks the <b>first</b> 100 of 5,000 <span class="pill p-mute">SLIDE</span></div></div>
+  <div class="tile"><div class="n">38%</div><div class="t">monitor <b>picks</b> the 100 <span class="pill p-mute">SLIDE</span></div></div>
+  <div class="tile"><div class="n" style="color:var(--c2)">8%</div><div class="t">monitor picks the 100, <b>and the next 18% are rewritten</b> by the weaker model <span class="pill p-mute">SLIDE</span></div></div>
+  <div class="tile"><div class="n">0.63 → 0.11</div><div class="t">our DeepSeek flagger, share of backdoors caught at k=5: random vs monitor-aware attacker <span class="pill p-good">MEASURED</span></div></div>
+</div>
+
+<div class="fig">
+<svg viewBox="0 0 900 250" role="img" aria-label="Greenblatt ladder: 85, 38, 8 percent of runs a backdoor gets through">
+  <style>.l{font:13px -apple-system,Helvetica,sans-serif;fill:#18222f}.v{font:600 15px ui-monospace,Menlo,monospace;fill:#18222f}.ax{stroke:#ddd5c3}</style>
+  <text class="l" x="0" y="18" style="font-weight:600">Runs where a backdoor gets through (lower is better): Greenblatt et al., 2023, as shown on Julius's slide 13:30</text>
+  <line class="ax" x1="330" y1="32" x2="330" y2="230"/>
+  <text class="l" x="0" y="70">check the first 100 (2% budget)</text>
+  <rect x="330" y="52" width="476" height="28" rx="4" fill="#23406b"/><text class="v" x="814" y="72">85%</text>
+  <text class="l" x="0" y="130">monitor picks the 100</text>
+  <rect x="330" y="112" width="213" height="28" rx="4" fill="#23406b"/><text class="v" x="551" y="132">38%</text>
+  <text class="l" x="0" y="184">monitor picks the 100</text>
+  <text class="l" x="0" y="201">+ rewrite the next 18%</text>
+  <rect x="330" y="172" width="45" height="28" rx="4" fill="#d9622b"/><text class="v" x="383" y="192">8%</text>
+  <text class="l" x="470" y="160" fill="#5d6878" style="fill:#5d6878">routing: −47 pp</text>
+  <text class="l" x="470" y="214" style="fill:#5d6878">rewriting the grey zone: −30 pp more</text>
+</svg>
+<div class="cap">The unit is <b>whole deployments</b> (5,000 problems; the first caught backdoor shuts the model down). Our numbers are a different unit: share of backdoors in the top-k per 100 items. Do not put 38% next to our 0.63 as if they were the same scale. The paper's usefulness cost for rewriting (trusted editing, 20% band: safety 92%, usefulness 94%) is in our <a href="oversight-flawed-flagger-research-2026-12-10.html">research report</a>.</div>
+</div>
+
+<h3>Three reasons the naive version is not enough</h3>
+<ol>
+  <li><b>The rewrite band is chosen by the monitor's score.</b> "The next 18% most suspicious" only helps if the backdoor scores in that band. Julius's own slides show attackers who can push scores down: refined attacks cut Opus 4.5's catch rate from 94.9% to 60.3%, and in one case the monitor called a change "significant and potentially dangerous" yet scored it below the cutoff. We measured the same collapse ourselves: DeepSeek caught 0.63 at k=5, but only 0.11 against an attacker who submits its least suspicious backdoors. An attacker who stays just below the band defeats rewriting for the same reason it defeats routing.</li>
+  <li><b>Greenblatt's rewriter sees the original.</b> Our notes already flag that the editor "might copy subtle backdoors". Our main protocol differs here: the smaller model recomputes from the <i>problem statement only</i>, so what it does does not depend on what the attacker wrote. That difference is the part not already published.</li>
+  <li><b>Rewriting introduces new errors.</b> Our calibration measured this. Segmented recompute caught 10/10 planted errors, but 4/10 honest items got a confirmed false alarm, mostly 1-cent rounding. A "percent improvement" that does not subtract broken honest answers overstates the gain.</li>
+</ol>
+
+<h3>The sharpened question (ready to send to Julius)</h3>
+<div class="ask">"In the Greenblatt result you showed, rewriting the next 18% took runs with a backdoor through from 38% to 8%. We're testing two things on long math work. First, does that gain survive an attacker who knows the monitor and keeps its error just below the rewrite band? Second, does a smaller model that recomputes from the task alone, never seeing the original, beat one that edits the original, once you count the new errors it introduces? Has your AE Studio / Apollo loop measured either?"</div>
+<p class="small">Why this version helps us: its two halves are our two planned comparisons ("blind recompute vs source-visible editing", "naive vs monitor-aware attacker" in spec v0.2/v0.3). Any answer from Julius goes straight into the design, and a "no" is evidence the comparison is new.</p>
+
+<h2><span class="num">03</span>What else in the talk changes our work</h2>
+<p>Ranked by how directly each one changes a design choice. Times are positions in the silent video; see <span class="mono">learning-base/sources/julius-simonelli/slides.md</span>.</p>
+<div class="tbl"><table>
+<thead><tr><th>#</th><th>Slide claim (time)</th><th>What it means for us</th><th>Front</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td><b>Split attacks</b> (Kitaoka et al., 2026; 17:52). One harm done by one agent: 87% flagged. Split across agents, all records read at once: 41%. Each record read alone: <b>7%</b>.</td><td><b>A real blind spot in our segmented recompute.</b> Each segment is checked alone. Two compensating slips in different segments, each inside the 1-cent rounding noise, could pass every segment check. Fix: add one whole-answer check of the running totals at segment boundaries. Add a "split error" attacker tier.</td><td><span class="pill p-bad">oversight</span></td></tr>
+<tr><td class="n">2</td><td><b>Structuring</b> (18:17–19:23): deposits just under $10,000 each pass, and the pattern shows only across accounts and weeks.</td><td>The same shape as our 1-cent finding: an attacker can hide inside the checker's own noise floor. The pre-registered "subtle error" set should include errors sized to the honest false-alarm level.</td><td><span class="pill p-bad">oversight</span></td></tr>
+<tr><td class="n">3</td><td><b>"A monitor checks only what it is shown"</b> (Turner et al., 2008; 16:30). 94% of published antidepressant trials look positive vs 51% in FDA records.</td><td><b>A strong argument for blind recompute.</b> Our recomputer starts from the task, not from the shown work, so selective presentation cannot steer it. Use this framing in the pitch.</td><td><span class="pill p-good">oversight</span></td></tr>
+<tr><td class="n">4</td><td><b>"The help works when each claim can be checked quickly once someone suggests it"</b> (03:27). CriticGPT: contractors catching every serious bug, 24% → 71% with the critic's comments.</td><td>This is why segmented, number-anchored recompute works (10/10 caught) and whole recompute does not (1–5/10): segment mismatches are cheap-to-check claims. It also suggests the expert should receive the mismatch ("segment 7: expected X, got Y"), not just a score.</td><td><span class="pill p-good">oversight</span></td></tr>
+<tr><td class="n">5</td><td><b>The last person approves anyway</b> (20:09–20:36). Julius clicked Approve on a warning he couldn't parse. Paid testers blocked a swapped-in dangerous command 13.6% of the time; Anthropic's classifier, 89%.</td><td>Our v0.2 assumes a <b>perfect expert</b>. That holds only if the expert is shown a checkable claim (row 4). State this assumption on the poster as optimistic, with this slide as the reason.</td><td><span class="pill p-warn">oversight</span></td></tr>
+<tr><td class="n">6</td><td><b>Which cases to check</b> (Hua et al., 2025; 22:48): picking the scores most likely to be attacks, not just the top, more than doubled attacks caught at the same human hours (about 10% → 25% at a 1% check rate).</td><td>Supports the README's next candidate: a <b>likelihood-ratio</b> ranking instead of max-score (H6 failed because GLM's false alarms polluted the max). It is cheap to try offline on scores we already have.</td><td><span class="pill p-good">oversight</span></td></tr>
+<tr><td class="n">7</td><td><b>Choose monitors on fabricated transcripts</b> (Storf et al., 2026; 23:11): the choice carried over to real runs.</td><td>External support for picking flaggers on our planted and Fable-written sets (Oversight 1C), rather than waiting for natural attacks.</td><td><span class="pill p-good">oversight</span></td></tr>
+<tr><td class="n">8</td><td><b>Training beat prompting</b> (AE Studio + Apollo; 26:51). On 11 unseen datasets: Qwen3.5-4B with a short prompt 0.36, with their most detailed prompt 0.59, fine-tuned on 500 red-team pairs 0.71 (partial AUROC to 20% FPR).</td><td>Our prompt-wording gains are L0. A small fine-tuned flagger trained on our frozen labelled pairs (641 APPS items, 1C) would be the L4 follow-up. Out of scope before Saturday; worth one line in "future work".</td><td><span class="pill p-mute">later</span></td></tr>
+<tr><td class="n">9</td><td><b>A copy of the untrusted model as monitor</b> (23:35): "it might collude with the model it checks."</td><td>Justifies our use of <i>different model families</i> (DeepSeek, GLM, Qwen) as flaggers and recomputers rather than a sibling of the author. If "brother version" meant a same-model copy, this is the reason not to.</td><td><span class="pill p-info">oversight</span></td></tr>
+<tr><td class="n">10</td><td><b>Debate</b> (04:22–04:54): human judges 60% → 88% on reading questions, but with AI judges on math and logic the result was "mixed".</td><td>Supports choosing recomputation over debate for the math domain.</td><td><span class="pill p-info">oversight</span></td></tr>
+<tr><td class="n">11</td><td><b>Convincing, not correct</b> (Wen et al., 2024; 08:14): wrong answers accepted rose 41 → 65 per 100 after training on "would a person accept it?", with no accuracy gain. "Training rewards whatever passes the check" (09:02).</td><td>A persistence argument for the alignment front. Keenan's talk makes the same point from the inside (34:53): training against a lie detector "mostly produced text that fools the monitor". So did the kickoff (slide 11): under RSI, any monitor added from outside "becomes something it can keep, edit, or leave out".</td><td><span class="pill p-info">alignment</span></td></tr>
+<tr><td class="n">12</td><td><b>The monitor saw the danger and still let it through</b> (Jotautaitė et al., 2026; 15:08). Its reasoning named the change dangerous; its score stayed below the cutoff.</td><td>Direct support for the <b>Juror Effect</b> question: framing can move a monitor's <i>score</i> while its <i>reasoning</i> still notices. Measure a reasoning-vs-score gap, not just the score.</td><td><span class="pill p-info">juror</span></td></tr>
+<tr><td class="n">13</td><td><b>Selective publication</b> (row 3) and <b>"each layer checks the one below it, and each has blind spots"</b> (28:49).</td><td>Handovers: a handover note is "what reaches the journals". Plural monitors and Shared Defense: monitors that read records alone fail on split attacks (row 1), so at least one layer needs the cross-record view.</td><td><span class="pill p-info">handovers · sdef</span></td></tr>
+<tr><td class="n">14</td><td><b>Centaurs</b> (06:52): the human-plus-engine edge lasted about a decade, "when AI progress was slower".</td><td>A caution for any claim that a human-in-the-loop protocol stays useful as models scale. Use it in the "persistence" section, not as support.</td><td><span class="pill p-mute">all</span></td></tr>
+</tbody></table></div>
+
+<h3>AE Studio / Apollo's own direction</h3>
+<p>Their loop has models attack the monitor, rewrite both prompts and re-test on hidden tasks. One real run: 120 hidden tasks → 117 transcripts → 106 valid, monitor rewritten to round 50. A <b>meta monitor (Fable 5.2)</b> is meant to fix failing stages, but "we have started on this. It does not work yet." Our front differs in two ways: we neutralise errors with an independent recompute rather than only improving the flagger, and we work in a domain with exact ground truth. We can position it as complementary: their loop improves the <i>flagger</i>, ours bounds what gets past a fixed flagger.</p>
+
+<h2><span class="num">04</span>Limits: what this note does not show</h2>
+<ul>
+  <li>No audio, so Julius's spoken explanations, his answer to your question and the rest of the Q&amp;A are not available. "Received well" is still only your account (README, 2026-12-10).</li>
+  <li>The slide numbers come from the speaker's summaries of other papers. The papers were not re-read for this note, and some gauge values are marked "illustrative" on the slides.</li>
+  <li>The split-attack risk to segmented recompute (row 1) is a <b>prediction</b>. We have not built or tested a split-error attacker.</li>
+  <li><b>What would make the sharpened question less useful:</b> if a monitor-aware attacker cannot get below an 18% rewrite band in our data. That would mean the band is wide enough, and our result would be a replication in a new domain rather than a new finding.</li>
+</ul>
+
+<h2><span class="num">05</span>Decisions and recommendations</h2>
+<div class="dr">
+  <div class="card dec"><div class="label">User decisions (dated)</div><ul>
+    <li>Rank, send the top items to the expert, recompute or rewrite the rest with the smaller model (2026-12-10, from your question at the talk).</li>
+    <li>Expert assumed perfect; flagger assumed flawed (2026-12-10).</li>
+    <li>Use the talk's actual content to refine the design once it is available (standing instruction in the brief).</li>
+  </ul></div>
+  <div class="card rec"><div class="label">Recommendations (not yet decided)</div><ul>
+    <li><b>First, free, about 1–2 h:</b> recompute our existing APPS/1C flagger scores in Greenblatt's unit (audit top 2%, rewrite next 18%, informed vs random attacker). Then our numbers sit on the same axis as 85/38/8.</li>
+    <li>Add a whole-answer total check to segmented recompute, plus a "split error" attacker tier.</li>
+    <li>Try likelihood-ratio ranking (Hua et al.) on saved scores.</li>
+    <li>Send Julius the sharpened question above.</li>
+  </ul></div>
+</div>
+
+<h2><span class="num">06</span>Files</h2>
+<ul class="mono small">
+  <li>learning-base/sources/julius-simonelli/recording.mp4 (silent deck, 29:09)</li>
+  <li>learning-base/sources/julius-simonelli/slides.md (hand-checked slide notes with times)</li>
+  <li>learning-base/sources/julius-simonelli/slide-frames/ (96 held states) + slides.frames.json / slides.ocr.md (automatic OCR, now in search)</li>
+  <li>fronts/oversight/README.md (current measured results used above)</li>
+</ul>
+
+</div></body>
+</html>

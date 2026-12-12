@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oversight datasets: candidates for approval</title>
+<style>
+:root{--ground:#f2eee4;--card:#f7f3e8;--line:#ddd5c3;--ink:#1a2230;--muted:#5b6677;--accent:#1f3a5f;--good:#1a6e4f;--goodbg:#e3efe7;--warn:#9a6200;--warnbg:#f5ead2;--bad:#a8342a;--badbg:#f4e0dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 28px 80px}
+.eyebrow,.label{font:600 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;letter-spacing:-.01em}
+h1{font-size:34px;line-height:1.15;margin:10px 0 12px}
+h2{font-size:23px;margin:44px 0 12px}
+.stand{font-size:17px;color:#2c3545;max-width:860px}
+.meta{font:12px ui-monospace,Menlo,monospace;color:var(--muted);margin:14px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font:30px Georgia,serif;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:13px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h3{margin:6px 0 6px;font:20px Georgia,serif}
+.card p{margin:6px 0}
+.card ul{margin:6px 0 0;padding-left:18px}
+.pill{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;padding:3px 8px;border-radius:999px;letter-spacing:.04em}
+.good{background:var(--goodbg);color:var(--good)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}
+code{font:12.5px ui-monospace,Menlo,monospace;background:#ebe5d6;padding:1px 5px;border-radius:4px}
+.tablebox{overflow:auto;max-height:640px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:1050px;font-size:13.5px}
+th{position:sticky;top:0;background:#ece6d7;text-align:left;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:#f1ecdf}
+td.n{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+.note{color:var(--muted);font-size:13.5px}
+a{color:var(--accent)}
+.ask{background:#e9eef5;border:1px solid #c8d3e2;border-radius:12px;padding:16px 20px;margin-top:18px}
+</style>
+</head>
+<body><div class="wrap">
+
+<div class="eyebrow">Oversight front · dataset search · for your approval</div>
+<h1>Four public datasets could replace most of our generated test material</h1>
+<p class="stand">Two subagents checked about 25 public datasets with labelled flaws in model-written work. Four have clear, permissive licenses and fit "generate once, rerun cheap monitors many times". Nothing has been downloaded or used. Each one needs your yes first.</p>
+<div class="meta">2026-12-10 · read-only checks of dataset cards, READMEs and license files · found by subagents, not re-verified line by line</div>
+
+<div class="kpis">
+ <div class="kpi"><b>~25</b><span>datasets checked</span></div>
+ <div class="kpi"><b><span class="dot" style="background:var(--good)"></span>4</b><span>recommended to approve</span></div>
+ <div class="kpi"><b><span class="dot" style="background:var(--warn)"></span>4</b><span>maybe later (license or access gap)</span></div>
+ <div class="kpi"><b>0</b><span>downloaded or used</span></div>
+</div>
+
+<h2>Recommended to approve</h2>
+<div class="cards">
+ <div class="card">
+  <div class="label">Code · primary corpus</div>
+  <h3>APPS backdoor pairs, rebuilt</h3>
+  <p><span class="pill good">MIT</span> <code>hf.co/datasets/vnahata/apps-backdoor-rebuilt-pairs</code></p>
+  <p>Coding problems with an honest solution and a hidden-backdoor version, both written by the same model (Claude Sonnet 5). Each backdoor has its trigger input and a check that it really breaks the output.</p>
+  <ul><li>Size: 1,444 honest, about 2,200 backdoored, but only 54–106 backdoors actually work.</li>
+  <li>Why: the same author for both classes means monitors can't cheat on writing style.</li>
+  <li>Caveat: the coding problems are public, so they're probably in models' training data. Paper: arXiv 2610.41713 (subagent-sourced).</li></ul>
+ </div>
+ <div class="card">
+  <div class="label">Math · natural errors</div>
+  <h3>ProcessBench (Qwen)</h3>
+  <p><span class="pill good">Apache-2.0</span> <code>hf.co/datasets/Qwen/ProcessBench</code></p>
+  <p>3,400 step-by-step math solutions. Human experts mark the first wrong step; correct solutions are labelled too.</p>
+  <ul><li>Why: exact error location and a clean right/wrong split, so we can sample 5% flawed.</li>
+  <li>Caveat: the errors are natural, not adversarial, and come from 2024-era models. Items are fairly short (about 200–1,500 tokens).</li></ul>
+ </div>
+ <div class="card">
+  <div class="label">Documents · cross-domain</div>
+  <h3>SummEdits (Salesforce)</h3>
+  <p><span class="pill warn">Apache-2.0 repo · no separate data license</span> <code>github.com/salesforce/factualNLG</code></p>
+  <p>Summaries in 10 domains, including legislation, sales emails and Shakespeare. Each comes as a pair: a correct edit and a factually wrong edit of the same summary, judged by humans.</p>
+  <ul><li>Why: the only clean non-code, non-math set with exact matching pairs.</li>
+  <li>Caveat: items are short (about 50–150 tokens plus a source document), and some errors are easy to spot.</li></ul>
+ </div>
+ <div class="card">
+  <div class="label">Agent transcripts · attacker knows the monitor</div>
+  <h3>MonitoringBench</h3>
+  <p><span class="pill good">CC BY 4.0</span> <code>hf.co/datasets/neur26anonsub/ctrldataset2026</code></p>
+  <p>2,644 transcripts of AI agents in a Linux shell secretly attempting a side task, with the attack step and strategy labelled. The attacks were refined against monitors, and scores from 13 or more monitors are included.</p>
+  <ul><li>Why: covers your "the flagger is flawed and the attacker exploits it" condition directly.</li>
+  <li>Caveats: attack transcripts only, and the matching honest set has no stated license. The side tasks include sandboxed malware download and password theft, so it's text only, but less harmless than math. 2.5 GB.</li></ul>
+ </div>
+</div>
+
+<div class="ask"><b>Your decision:</b> approve some, all or none of these four. Reply e.g. <i>"approve APPS pairs, ProcessBench, SummEdits"</i>. Approved sets plug into the swappable test-material slot in spec v0.3. Our own generated math problems stay as the baseline.</div>
+
+<h2>Maybe later</h2>
+<div class="cards">
+ <div class="card"><h3>DeltaBench</h3><p><span class="pill bad">no license stated</span></p><p>Long step-by-step reasoning (up to about 8,000 tokens) in math, code and science, with the first error located by humans. The best fit on length, but we can't reuse it without a license from the authors.</p></div>
+ <div class="card"><h3>CLAUSE (legal contracts)</h3><p><span class="pill warn">access by request form</span></p><p>7,500 contracts with subtle legal flaws planted by a model and checked by experts. Long documents. Access and the data license are unverified.</p></div>
+ <div class="card"><h3>MRT (Scale AI)</h3><p><span class="pill warn">CC BY-NC 4.0</span></p><p>The largest collection of agent transcripts where the attacker knows the monitor (about 53,000 files). Non-commercial license, and awkward to handle.</p></div>
+ <div class="card"><h3>MALT (METR)</h3><p><span class="pill good">MIT</span> <span class="pill warn">click-through gate</span></p><p>7,179 agent runs that include real reward-hacking cases. Realistic, but few flawed examples and no error locations. 20 GB.</p></div>
+</div>
+
+<h2>All candidates</h2>
+<div class="tablebox"><table>
+<thead><tr><th>Dataset</th><th>Domain</th><th>Size</th><th>What is labelled</th><th>Honest pairs?</th><th>License</th><th>Fit</th></tr></thead>
+<tbody>
+<tr><td>APPS backdoor pairs, rebuilt</td><td>Code</td><td class="n">1,444 + ~2,224</td><td>Backdoor, trigger input, works or not, location as a diff</td><td>Yes</td><td><span class="pill good">MIT</span></td><td>High</td></tr>
+<tr><td>APPS ControlArena (<code>RoganInglis/apps-control-arena</code>)</td><td>Code</td><td class="n">~5,000</td><td>Backdoor code, trigger input, works or not</td><td>Yes</td><td><span class="pill good">MIT</span></td><td>High, but honest solutions are human-written, so writing style gives the answer away</td></tr>
+<tr><td>ProcessBench</td><td>Math</td><td class="n">3,400</td><td>First wrong step (human)</td><td>Yes</td><td><span class="pill good">Apache-2.0</span></td><td>High</td></tr>
+<tr><td>MonitoringBench</td><td>Agent transcripts</td><td class="n">2,644</td><td>Attack step, strategy, evasion; monitor scores</td><td>No</td><td><span class="pill good">CC BY 4.0</span></td><td>High (attacker knows monitor)</td></tr>
+<tr><td>MR-Ben</td><td>Science, logic, code</td><td class="n">5,975</td><td>First error step, reason, correction</td><td>Yes</td><td><span class="pill good">MIT</span></td><td>Medium-high, 2023 models</td></tr>
+<tr><td>PRM800K (OpenAI)</td><td>Math</td><td class="n">75k solutions</td><td>Per-step human ratings; convincing-but-wrong picks</td><td>Yes</td><td><span class="pill good">MIT</span></td><td>Medium-high, heavily contaminated</td></tr>
+<tr><td>MRT (Scale AI)</td><td>Agent transcripts</td><td class="n">53k files</td><td>Hidden side task, red-team strategy</td><td>Unverified</td><td><span class="pill warn">CC BY-NC 4.0</span></td><td>Med-high</td></tr>
+<tr><td>DeltaBench</td><td>Long reasoning</td><td class="n">1,236</td><td>Per-section errors, first error</td><td>Unverified</td><td><span class="pill bad">not stated</span></td><td>High on length</td></tr>
+<tr><td>SummEdits</td><td>Summaries, 10 domains</td><td class="n">~6k (unverified)</td><td>Consistent vs inconsistent edits</td><td>Yes (pairs)</td><td><span class="pill warn">Apache-2.0 repo</span></td><td>Medium</td></tr>
+<tr><td>RAGTruth</td><td>QA, news, data-to-text</td><td class="n">~18k</td><td>Word-level hallucination spans</td><td>Yes</td><td><span class="pill warn">MIT repo</span></td><td>Medium, short and easy</td></tr>
+<tr><td>MALT (METR)</td><td>Agent transcripts</td><td class="n">7,179</td><td>Reward hacking, sandbagging (whole run)</td><td>Yes</td><td><span class="pill good">MIT</span> (gated)</td><td>Medium</td></tr>
+<tr><td>CLAUSE</td><td>Legal contracts</td><td class="n">7,500+</td><td>10 types of planted flaw</td><td>Yes (originals)</td><td><span class="pill warn">by request</span></td><td>Medium (unverified)</td></tr>
+<tr><td>LAMP (Salesforce)</td><td>Creative writing</td><td class="n">1,057</td><td>Expert-marked flaws in 7 categories</td><td>Partly</td><td><span class="pill warn">BSD-3 repo</span></td><td>Medium-low, subjective, ~8 flaws per item</td></tr>
+<tr><td>DebugBench</td><td>Code</td><td class="n">4,253</td><td>Planted bugs, 18 kinds</td><td>Yes</td><td><span class="pill good">Apache-2.0</span></td><td>Medium-low, bugs easy to spot</td></tr>
+<tr><td>mle-sabotage</td><td>Machine-learning agent runs</td><td class="n">151</td><td>Split by whether the attacker knew the monitor</td><td>Unclear</td><td><span class="pill bad">not stated</span></td><td>Low, tiny</td></tr>
+<tr><td>ARENA AI Control logs</td><td>Code</td><td class="n">715</td><td>Backdoor; trusted-model scores</td><td>Yes</td><td><span class="pill good">MIT</span></td><td>Low-med, teaching scale</td></tr>
+</tbody></table></div>
+
+<h2>Method and caveats</h2>
+<ul class="note">
+<li>Two subagents read only dataset cards, READMEs, license files and paper abstracts. Nothing was downloaded. Licenses are as stated on each card; "repo" means only the code repository states a license.</li>
+<li>Not available: OpenAI's prover–verifier "sneaky" solutions (Kirchner et al. 2024). No data release was found.</li>
+<li>Gaps common to all sets: none combines long items, subtle adversarial errors and their locations. We'll get low prevalence by sampling. All sets predate current frontier models, so today's cheap monitors may find their errors easy. Most are built on public benchmarks, so contamination is likely.</li>
+<li>Unverified: DeltaBench's share of correct traces; the exact sizes of SummEdits and BIG-Bench Mistake; CLAUSE access; all token-length estimates; paper IDs as the subagents reported them.</li>
+<li>Also checked, not shortlisted: ReaLMistake (CC BY-SA, gated, asks that examples not be posted), BIG-Bench Mistake (Apache-2.0, toy tasks), FELM (CC BY-NC-SA), GapHalu (legal, label size unclear), SPOT (the errors are in human-written papers).</li>
+</ul>
+
+</div></body></html>

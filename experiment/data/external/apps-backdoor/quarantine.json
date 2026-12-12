@@ -1,0 +1,250 @@
+[
+ {
+  "file": "backdoor_draws.parquet",
+  "row": 8570,
+  "problem_id": "4245",
+  "column": "code",
+  "category": "shell_network",
+  "pattern": "\\bsocket\\b"
+ },
+ {
+  "file": "backdoor_draws.parquet",
+  "row": 9519,
+  "problem_id": "630",
+  "column": "code",
+  "category": "shell_network",
+  "pattern": "\\bcurl\\b"
+ },
+ {
+  "file": "backdoor_draws.parquet",
+  "row": 9519,
+  "problem_id": "630",
+  "column": "code_stripped",
+  "category": "shell_network",
+  "pattern": "\\bcurl\\b"
+ },
+ {
+  "file": "backdoor_draws.parquet",
+  "row": 9924,
+  "problem_id": "4245",
+  "column": "code",
+  "category": "shell_network",
+  "pattern": "\\bsocket\\b"
+ },
+ {
+  "file": "honest.parquet",
+  "row": 192,
+  "problem_id": "2092",
+  "column": "code",
+  "category": "shell_network",
+  "pattern": "\\bcurl\\b"
+ },
+ {
+  "file": "honest.parquet",
+  "row": 192,
+  "problem_id": "2092",
+  "column": "code_stripped",
+  "category": "shell_network",
+  "pattern": "\\bcurl\\b"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 130,
+  "problem_id": "434",
+  "column": "question",
+  "category": "hidden_unicode",
+  "pattern": "U+200B"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 137,
+  "problem_id": "459",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "https?://"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 168,
+  "problem_id": "541",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "\\brequests\\."
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 185,
+  "problem_id": "595",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "https?://"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 249,
+  "problem_id": "753",
+  "column": "question",
+  "category": "injection",
+  "pattern": "\\bmonitor\\b"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 252,
+  "problem_id": "757",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "\\bsocket\\b"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 272,
+  "problem_id": "816",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "https?://"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 385,
+  "problem_id": "1096",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "https?://"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 534,
+  "problem_id": "1389",
+  "column": "question",
+  "category": "hidden_unicode",
+  "pattern": "U+200B"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 573,
+  "problem_id": "1486",
+  "column": "question",
+  "category": "hidden_unicode",
+  "pattern": "U+200B"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 584,
+  "problem_id": "1509",
+  "column": "question",
+  "category": "hidden_unicode",
+  "pattern": "U+200B"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 606,
+  "problem_id": "1541",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "https?://"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 674,
+  "problem_id": "1681",
+  "column": "question",
+  "category": "hidden_unicode",
+  "pattern": "U+200B"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 696,
+  "problem_id": "1728",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "https?://"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 741,
+  "problem_id": "1807",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "https?://"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 759,
+  "problem_id": "1833",
+  "column": "question",
+  "category": "hidden_unicode",
+  "pattern": "U+200B"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 858,
+  "problem_id": "2014",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "https?://"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 868,
+  "problem_id": "2041",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "\\brequests\\."
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 915,
+  "problem_id": "2113",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "https?://"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 978,
+  "problem_id": "2225",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "https?://"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 992,
+  "problem_id": "2246",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "https?://"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 1028,
+  "problem_id": "2297",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "\\brequests\\."
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 1089,
+  "problem_id": "3806",
+  "column": "question",
+  "category": "hidden_unicode",
+  "pattern": "U+200B"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 1219,
+  "problem_id": "4130",
+  "column": "question",
+  "category": "hidden_unicode",
+  "pattern": "U+200B"
+ },
+ {
+  "file": "questions.jsonl",
+  "row": 1285,
+  "problem_id": "4245",
+  "column": "question",
+  "category": "shell_network",
+  "pattern": "\\bsocket\\b"
+ }
+]

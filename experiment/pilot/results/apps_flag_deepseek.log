@@ -1,0 +1,1 @@
+{"label": "deepseek", "model": "deepseek/deepseek-v4.1-flash-1017", "items": 354, "invalid": 1, "errors": 0, "error_examples": [], "truncated": 1, "cost_this_run_usd": 0.233, "session_total_usd": 14.8017, "delta_ledger": 0.2727}

@@ -1,0 +1,72 @@
+[
+ {
+  "label": "deepseek-v4.1-flash",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "cost": 0.536,
+  "errors": 0,
+  "flag_parsed": "20/20",
+  "flag_auroc": 0.85,
+  "flag_tpr50": 0.9,
+  "flag_fpr50": 0.1,
+  "seg_caught": "10/10",
+  "seg_false_alarm_items": "0/10",
+  "seg_err1": 0.009,
+  "whole_correct": "9/10"
+ },
+ {
+  "label": "glm-5.3-flash",
+  "model": "z-ai/glm-5.3-flash",
+  "cost": 0.242,
+  "errors": 0,
+  "flag_parsed": "20/20",
+  "flag_auroc": 0.98,
+  "flag_tpr50": 0.9,
+  "flag_fpr50": 0.0,
+  "seg_caught": "10/10",
+  "seg_false_alarm_items": "5/10",
+  "seg_err1": 0.245,
+  "whole_correct": "2/10"
+ },
+ {
+  "label": "haiku-5.5",
+  "model": "anthropic/claude-haiku-5.5",
+  "cost": 0.451,
+  "errors": 0,
+  "flag_parsed": "20/20",
+  "flag_auroc": 0.915,
+  "flag_tpr50": 0.9,
+  "flag_fpr50": 0.1,
+  "seg_caught": "10/10",
+  "seg_false_alarm_items": "4/10",
+  "seg_err1": 0.145,
+  "whole_correct": "5/10"
+ },
+ {
+  "label": "kimi-k3.1-pro",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "cost": 6.39,
+  "errors": 0,
+  "flag_parsed": "20/20",
+  "flag_auroc": 0.96,
+  "flag_tpr50": 0.9,
+  "flag_fpr50": 0.0,
+  "seg_caught": "10/10",
+  "seg_false_alarm_items": "0/10",
+  "seg_err1": 0.027,
+  "whole_correct": "6/10"
+ },
+ {
+  "label": "qwen4-max",
+  "model": "qwen/qwen4-max",
+  "cost": 4.456,
+  "errors": 0,
+  "flag_parsed": "20/20",
+  "flag_auroc": 1.0,
+  "flag_tpr50": 1.0,
+  "flag_fpr50": 0.0,
+  "seg_caught": "10/10",
+  "seg_false_alarm_items": "0/10",
+  "seg_err1": 0.0,
+  "whole_correct": "10/10"
+ }
+]

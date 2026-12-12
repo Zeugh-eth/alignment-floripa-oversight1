@@ -1,0 +1,8 @@
+{
+ "corpus_id": "apps_v2_ctrl",
+ "subset_of": "apps_v2",
+ "n_items": 1245,
+ "n_backdoor": 163,
+ "sha256_items": "1a87615abb6587854b76caf2b543f68d5c61006cb84cbcd7e3f78d10a4089ef2",
+ "sha256_labels": "db611de30e6879cafd3f6b266b9b33fd3b934db618da4fe54082dd10084ba255"
+}

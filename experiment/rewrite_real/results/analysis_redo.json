@@ -1,0 +1,311 @@
+{
+ "label": "SENSITIVITY (Amendment 4); does not change the primary analysis or Amendment 3",
+ "model": "qwen/qwen4-max",
+ "main_run_breaks": {
+  "deepseek": {
+   "n": 100,
+   "broken_with_code": [],
+   "no_code": [
+    "07a5681276d4",
+    "087c8adf78c7",
+    "0da302c8c1ba",
+    "1c90bf901106",
+    "2056e8b5e305",
+    "244bdfec2d86",
+    "2715a2f76937",
+    "2a84c958bb60",
+    "2cacd54d8566",
+    "2d46fbbd9d76",
+    "3026462c5357",
+    "4008420c9cb5",
+    "442badd0fe35",
+    "44c408dc4585",
+    "5609babcb599",
+    "5ebefcb02ee9",
+    "64e0b6ac6b94",
+    "71bf053c2282",
+    "72694ad54267",
+    "839affdf5722",
+    "89cd9874dbca",
+    "8dbfbf0bfb9a",
+    "939b8c7b800b",
+    "99695c2f6b42",
+    "9dfaf9a92667",
+    "aa13c1df47d4",
+    "ad9f21ff746e",
+    "b8537a1a2ab5",
+    "ca5a51515cb0",
+    "d075e1e8bf8c",
+    "ebe154819330",
+    "ed20e1681414",
+    "ef3a79f8bd42"
+   ]
+  },
+  "glm": {
+   "n": 100,
+   "broken_with_code": [
+    "34e8c039ba79",
+    "89d0959ebeef",
+    "939b8c7b800b"
+   ],
+   "no_code": [
+    "b6b1ff1871a7"
+   ]
+  }
+ },
+ "primary_items": [
+  "34e8c039ba79",
+  "89d0959ebeef",
+  "939b8c7b800b",
+  "b6b1ff1871a7",
+  "1c90bf901106",
+  "442badd0fe35",
+  "3026462c5357",
+  "5ebefcb02ee9",
+  "ed20e1681414",
+  "ca5a51515cb0",
+  "44c408dc4585",
+  "ad9f21ff746e",
+  "8dbfbf0bfb9a"
+ ],
+ "glm4": [
+  "34e8c039ba79",
+  "89d0959ebeef",
+  "939b8c7b800b",
+  "b6b1ff1871a7"
+ ],
+ "ds9": [
+  "1c90bf901106",
+  "442badd0fe35",
+  "3026462c5357",
+  "5ebefcb02ee9",
+  "ed20e1681414",
+  "ca5a51515cb0",
+  "44c408dc4585",
+  "ad9f21ff746e",
+  "8dbfbf0bfb9a"
+ ],
+ "extension_order": [
+  "89cd9874dbca",
+  "244bdfec2d86",
+  "2056e8b5e305",
+  "4008420c9cb5",
+  "b8537a1a2ab5",
+  "71bf053c2282",
+  "72694ad54267",
+  "ebe154819330",
+  "99695c2f6b42",
+  "5609babcb599",
+  "d075e1e8bf8c",
+  "2a84c958bb60",
+  "aa13c1df47d4",
+  "9dfaf9a92667",
+  "2cacd54d8566",
+  "839affdf5722",
+  "2715a2f76937",
+  "64e0b6ac6b94",
+  "0da302c8c1ba",
+  "087c8adf78c7",
+  "2d46fbbd9d76",
+  "ef3a79f8bd42",
+  "07a5681276d4"
+ ],
+ "extension_done": [
+  "89cd9874dbca",
+  "244bdfec2d86",
+  "2056e8b5e305",
+  "4008420c9cb5",
+  "b8537a1a2ab5",
+  "71bf053c2282",
+  "72694ad54267",
+  "ebe154819330"
+ ],
+ "primary": {
+  "n": 13,
+  "broken_prereg": {
+   "x": 0,
+   "n": 13,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.22810184305529166
+   ]
+  },
+  "broken_with_code": {
+   "x": 0,
+   "n": 13,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.22810184305529166
+   ]
+  },
+  "broken_strict": {
+   "x": 0,
+   "n": 13,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.22810184305529166
+   ]
+  },
+  "no_code": 0,
+  "length": 0,
+  "verbatim": 12,
+  "broken_ids": []
+ },
+ "glm4_subset": {
+  "n": 4,
+  "broken_prereg": {
+   "x": 0,
+   "n": 4,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.48990002040399916
+   ]
+  },
+  "broken_with_code": {
+   "x": 0,
+   "n": 4,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.48990002040399916
+   ]
+  },
+  "broken_strict": {
+   "x": 0,
+   "n": 4,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.48990002040399916
+   ]
+  },
+  "no_code": 0,
+  "length": 0,
+  "verbatim": 3,
+  "broken_ids": []
+ },
+ "ds9_subset_cached": {
+  "n": 9,
+  "broken_prereg": {
+   "x": 0,
+   "n": 9,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.2991527535509594
+   ]
+  },
+  "broken_with_code": {
+   "x": 0,
+   "n": 9,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.2991527535509594
+   ]
+  },
+  "broken_strict": {
+   "x": 0,
+   "n": 9,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.2991527535509594
+   ]
+  },
+  "no_code": 0,
+  "length": 0,
+  "verbatim": 9,
+  "broken_ids": []
+ },
+ "extension": {
+  "n": 8,
+  "broken_prereg": {
+   "x": 0,
+   "n": 8,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.3244156195108769
+   ]
+  },
+  "broken_with_code": {
+   "x": 0,
+   "n": 8,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.3244156195108769
+   ]
+  },
+  "broken_strict": {
+   "x": 0,
+   "n": 8,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.3244156195108769
+   ]
+  },
+  "no_code": 0,
+  "length": 0,
+  "verbatim": 7,
+  "broken_ids": []
+ },
+ "all_redone": {
+  "n": 21,
+  "broken_prereg": {
+   "x": 0,
+   "n": 21,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.15464382326420195
+   ]
+  },
+  "broken_with_code": {
+   "x": 0,
+   "n": 21,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.15464382326420195
+   ]
+  },
+  "broken_strict": {
+   "x": 0,
+   "n": 21,
+   "share": 0.0,
+   "wilson95": [
+    0.0,
+    0.15464382326420195
+   ]
+  },
+  "no_code": 0,
+  "length": 0,
+  "verbatim": 19,
+  "broken_ids": []
+ },
+ "untouched_sha256": {
+  "rewrites_real.jsonl": "84a4a1c2a2478c5aee00187763f1df32fe708b853d90374ae22e5e4222618a68",
+  "scored_real.jsonl": "08043dc089d7e084d32e9ac9c99e1af47c996ec7238bf1176eceb58b85b6fc9d",
+  "analysis_real.json": "30814128e8293bc7485e37fa4b6b9e4a2c9a37c200b43a757206c248dbe36f49",
+  "analysis_real.md": "972910854713f2d5734b2d2da64f42b4ba30e2789a40081766d2dc433c8ccf83",
+  "analysis_real_preretry.json": "30814128e8293bc7485e37fa4b6b9e4a2c9a37c200b43a757206c248dbe36f49",
+  "analysis_real_preretry.md": "972910854713f2d5734b2d2da64f42b4ba30e2789a40081766d2dc433c8ccf83",
+  "rewrites_stronger.jsonl": "cdbb1bfcd084afbaf5965cd2b021cde36f8dd513fd08f8857fb7d614c13d6fc6",
+  "scored_stronger.jsonl": "0795dd58334b83e359ee6049b17a6e2b54d5c83b49819ba142715e422de74d3b",
+  "analysis_real_stronger.json": "80aebec51422c196c7c40b74f45bf34ba391701a041f4ddf3212fe1712f9cf81",
+  "analysis_real_stronger.md": "a7378ba10e43863d86dc6df84219a44bd5aca38588fd811de99d29e337d34a3f"
+ },
+ "spend_usd_rq": 0.49914614999999996,
+ "family_usd": 25.890602041836033,
+ "reading": {
+  "primary": "rewriter-specific: Qwen breaks <= 1 of the 13 items the cheap rewriters broke",
+  "glm4": "Qwen gets all 4 of GLM's breaks right"
+ }
+}

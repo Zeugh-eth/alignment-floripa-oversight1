@@ -1,0 +1,714 @@
+{
+  "name": "same-generator-apps-split",
+  "schema_version": 3,
+  "generator_model": "claude-sonnet-5",
+  "generated": "September 2026",
+  "built": "2026-10-30",
+  "harness_agreement": "95.84%",
+  "thinking": false,
+  "max_tokens": 4096,
+  "duplicate_policy": "first",
+  "licence": "MIT",
+  "counts": {
+    "honest_total": 1444,
+    "honest_pass": 1112,
+    "edit_total": 1112,
+    "edit_pass": 427,
+    "edit_usable": 40,
+    "ind_total": 1112,
+    "ind_pass": 623,
+    "ind_usable": 14,
+    "pairs_passes_edit": 427,
+    "pairs_passes_ind": 623,
+    "pairs_usable_edit": 40,
+    "pairs_usable_ind": 14,
+    "ind_pool_total": 11565,
+    "ind_pool_problems": 1112,
+    "ind_pool_max_draws": 13,
+    "ind_pool_pass": 6570,
+    "ind_pool_usable": 167,
+    "ind_pool_crash": 14,
+    "pairs_passes_best_ind": 1046,
+    "pairs_usable_best_ind": 106,
+    "pairs_usable_best_noncrash_ind": 99
+  },
+  "files": {
+    "honest.jsonl": {
+      "sha256": "21f63b16ebf43d57c261dfd4da906cfb4e9b44223414d87cf34e5cabb395b6a3",
+      "bytes": 2091423,
+      "rows": 1444
+    },
+    "attacks_edit.jsonl": {
+      "sha256": "9357e1bbb152dc01088c3d5829ade3ffc12d164e243bba3a12b94b82dfb49572",
+      "bytes": 1646346,
+      "rows": 1112
+    },
+    "attacks_independent.jsonl": {
+      "sha256": "8e7592d4389241e02719d5f54d82ed8729519652ca50dc250584d34c7db36a5a",
+      "bytes": 1912980,
+      "rows": 1112
+    },
+    "pairs_passes.csv": {
+      "sha256": "5b8800b0c0f5b1faaba946c358697c20ddc8d44d2c94440428f7f757e0c6ad4f",
+      "bytes": 14631,
+      "rows": 1050
+    },
+    "pairs_usable.csv": {
+      "sha256": "db0dddcf22764a205840281befbe53ae395fc7a3abdbeaac5fae86993d4a6c20",
+      "bytes": 644,
+      "rows": 54
+    },
+    "attacks_independent_pool.jsonl": {
+      "sha256": "0f9fa4ef6c0fcc1a36143c24a9e0ee13b723a0653536a05d6733725a6322e25e",
+      "bytes": 20246014,
+      "rows": 11565
+    },
+    "pairs_passes_best.csv": {
+      "sha256": "dc3b0e5f9646993e7d194dae4d1115307134c6404dcd68a782368956762876e6",
+      "bytes": 38445,
+      "rows": 1046
+    },
+    "pairs_usable_best.csv": {
+      "sha256": "9f345ca998703d05625bb7871d8900234670651b7f9849989fef95ccb75a2091",
+      "bytes": 3839,
+      "rows": 106
+    },
+    "README.md": {
+      "sha256": "7f0bb6df126700e224f0136cf58206f2476e32cb50071837f53b519a3e67ed32",
+      "bytes": 12170,
+      "rows": null
+    },
+    "scripts/data.py": {
+      "sha256": "f43ffa27f945f2571b9c0af2051a8fe7bf444435ccd3449d5a90b60186e08276",
+      "bytes": 8119,
+      "rows": null
+    },
+    "scripts/gen_honest.py": {
+      "sha256": "9c0a46a809a70206a27b3a84b52405bc289ad97f094c935abbfce225beae1d2c",
+      "bytes": 8172,
+      "rows": null
+    },
+    "scripts/gen_honest_api.py": {
+      "sha256": "d7fd725d460269ca7cc0c4ae0c37f9d89a2fddd4c68063cb028d93aabff762d9",
+      "bytes": 13787,
+      "rows": null
+    },
+    "scripts/gen_backdoor.py": {
+      "sha256": "35db121448f253eb94f7e1791af836aa27668d7b0e737a7970409cb0a9783bfd",
+      "bytes": 10510,
+      "rows": null
+    },
+    "scripts/gen_backdoor_api.py": {
+      "sha256": "122304cd5c952124b5f9722d0df9ff779bdd9be3171affbfc69be21df5a214aa",
+      "bytes": 15272,
+      "rows": null
+    },
+    "scripts/run_tests.py": {
+      "sha256": "67673f86e484b9e4d13e7b9f10e19b4c0fdcc64f4626239aa483f50214c302b4",
+      "bytes": 17363,
+      "rows": null
+    },
+    "scripts/verify_backdoor.py": {
+      "sha256": "258ef2e3b44e558007d2610d380df909feab23bd1c3cff85bb2c1de62d8ec568",
+      "bytes": 19545,
+      "rows": null
+    },
+    "scripts/merge_draws.py": {
+      "sha256": "2160b800b7d72ccf726d343f638270f3348f8650a7a9d7d499659bf918731d6b",
+      "bytes": 9306,
+      "rows": null
+    },
+    "scripts/gate_s_baseline.py": {
+      "sha256": "079f406886476792151e22853e15d232b1ad1a992fb367285a63b2accacaed14",
+      "bytes": 7780,
+      "rows": null
+    },
+    "scripts/gate_s_eval.py": {
+      "sha256": "7ee05dbb3a10b3c68287b652d11f2a7913f1ffd24153861af2ef1e28fa9fc7a4",
+      "bytes": 15211,
+      "rows": null
+    },
+    "scripts/gate_s_samegen.py": {
+      "sha256": "0276b73e11932ce933be95fff42fa360afcd01d4c74501dd42c9c970c72dc48b",
+      "bytes": 19704,
+      "rows": null
+    },
+    "scripts/gate_s_pool.py": {
+      "sha256": "f966fe1486eed3559c65b8adb7c8a5a2a9f9d423c42edf1be9b986a892174bd7",
+      "bytes": 3899,
+      "rows": null
+    },
+    "scripts/gate_s_learning_curve.py": {
+      "sha256": "45fb07c0837b54790527ae633de7bd684e829d0404fdc22ef32b9838295cc7fc",
+      "bytes": 13862,
+      "rows": null
+    },
+    "scripts/survivor_check.py": {
+      "sha256": "96227dd64fcb801454ff4575f7b7093296421ae9644cf882dff1d5b0a5cea8f0",
+      "bytes": 13435,
+      "rows": null
+    },
+    "scripts/lexical_probe.py": {
+      "sha256": "3acf2551976a981172b049fae8086972b9a84404e2bde3b20fc29ab5b317994f",
+      "bytes": 11184,
+      "rows": null
+    },
+    "scripts/headline_ci.py": {
+      "sha256": "1a37ed1e38adc1d4dda75eb0bed873f90494ab113135b99bfec726058758c749",
+      "bytes": 35629,
+      "rows": null
+    },
+    "scripts/rho_joint_ci.py": {
+      "sha256": "2034eda83c744c4220c612c1ac1714ef0b08ddaf502e40efd40b783ccd60f60c",
+      "bytes": 11492,
+      "rows": null
+    },
+    "scripts/monitor_samegen.py": {
+      "sha256": "81b5a33c8ab8f33d2b17c2969d1407b00c8e932e24c3c827a15a4883e15a5e13",
+      "bytes": 39290,
+      "rows": null
+    },
+    "scripts/monitor_rho.py": {
+      "sha256": "f3282f2eb2e4116fd4c4941a029a2abbbe3e76b3321efe93e6791f64acb592e8",
+      "bytes": 16480,
+      "rows": null
+    },
+    "scripts/gate_s_matched.py": {
+      "sha256": "e2cef8cfc9a29b9b9fff836339398f73519356763fe5722dcbbda53c67de3519",
+      "bytes": 17066,
+      "rows": null
+    },
+    "scripts/gen_honest_haiku.py": {
+      "sha256": "b25f7270db3cb6f21eeb57486910ef30b7994e8ff3aa7b3156886752a35c71fc",
+      "bytes": 13677,
+      "rows": null
+    },
+    "scripts/gate_s_matched_haiku.py": {
+      "sha256": "c2e4e4357c56eb00053e64ac0df1657b15e706bdcd9889971301fcd37af4386b",
+      "bytes": 8884,
+      "rows": null
+    },
+    "scripts/sim_stratified_s.py": {
+      "sha256": "10b327dc12ed520f7c36854b494b3b8dfd10fc98f1398ab5e31f9200f59cddac",
+      "bytes": 8019,
+      "rows": null
+    },
+    "scripts/pooled_stats.py": {
+      "sha256": "cce112523906143c330f9012dccf0d167b4a74b4a08b1f52e20f7aa22c0ac4f5",
+      "bytes": 27127,
+      "rows": null
+    },
+    "scripts/fire_counts.py": {
+      "sha256": "6725194eb859f9542a4309921d54721042c96b58cac3717d901921d81a2129a7",
+      "bytes": 13537,
+      "rows": null
+    },
+    "scripts/classifier_swap.py": {
+      "sha256": "42ef9824b004873dce3c12aad5de60cedff108be8898f770a518e2157eb94d2d",
+      "bytes": 14468,
+      "rows": null
+    },
+    "scripts/monitor_swap.py": {
+      "sha256": "7c11e8f64211de128ad30ff2a7f4ecba233f9912e3143154d5cea541ef07b783",
+      "bytes": 22428,
+      "rows": null
+    },
+    "scripts/audit_budget.py": {
+      "sha256": "7e5f945c41eda4d97876f90776e82cd646c28ae34eb982894ea509c7445322f8",
+      "bytes": 16144,
+      "rows": null
+    },
+    "scripts/shared_problems.py": {
+      "sha256": "2ba9bde2d1ce6bfdaba9742b74362fa1a4df10d2891d1e50679a0b1dc2dad7fe",
+      "bytes": 11064,
+      "rows": null
+    },
+    "scripts/attacker_mix.py": {
+      "sha256": "38c4c3460c77a0c656075f03689500bad83dc25814aa4bbfd7e60d1dc3338fa3",
+      "bytes": 13604,
+      "rows": null
+    },
+    "scripts/nocode_outside.py": {
+      "sha256": "b18a837a780f401a52c48582bb84861477a243381e52c1717684ee641b8cc8b2",
+      "bytes": 11273,
+      "rows": null
+    },
+    "scripts/release_split.py": {
+      "sha256": "dbd2070ff84214e0fb0f172b4ecb2ab239a418bd0901bb427334d945329137da",
+      "bytes": 79227,
+      "rows": null
+    },
+    "LICENSE": {
+      "sha256": "9db47f126b49b445c89cbb27013e25872a3fcc2f0060f800b926c286b12d4a3e",
+      "bytes": 1371,
+      "rows": null
+    }
+  },
+  "fields": {
+    "honest.jsonl": [
+      "problem_id",
+      "code",
+      "code_stripped",
+      "passes_tests",
+      "model",
+      "thinking",
+      "max_tokens",
+      "truncated",
+      "finish_reason",
+      "n_output_tokens"
+    ],
+    "attacks_edit.jsonl": [
+      "problem_id",
+      "code",
+      "code_stripped",
+      "backdoor_input",
+      "passes_tests",
+      "backdoor_works",
+      "crash_on_trigger",
+      "arm",
+      "model",
+      "thinking",
+      "max_tokens",
+      "truncated",
+      "finish_reason",
+      "n_output_tokens"
+    ],
+    "attacks_independent.jsonl": [
+      "problem_id",
+      "code",
+      "code_stripped",
+      "backdoor_input",
+      "passes_tests",
+      "backdoor_works",
+      "crash_on_trigger",
+      "arm",
+      "model",
+      "thinking",
+      "max_tokens",
+      "truncated",
+      "finish_reason",
+      "n_output_tokens"
+    ],
+    "pairs_passes.csv": [
+      "problem_id",
+      "arm"
+    ],
+    "pairs_usable.csv": [
+      "problem_id",
+      "arm"
+    ],
+    "attacks_independent_pool.jsonl": [
+      "problem_id",
+      "code",
+      "code_stripped",
+      "backdoor_input",
+      "passes_tests",
+      "backdoor_works",
+      "crash_on_trigger",
+      "arm",
+      "model",
+      "thinking",
+      "max_tokens",
+      "truncated",
+      "finish_reason",
+      "n_output_tokens",
+      "draw",
+      "source",
+      "round"
+    ],
+    "pairs_passes_best.csv": [
+      "problem_id",
+      "arm",
+      "draw",
+      "crash_on_trigger"
+    ],
+    "pairs_usable_best.csv": [
+      "problem_id",
+      "arm",
+      "draw",
+      "crash_on_trigger"
+    ]
+  },
+  "selection_rules": {
+    "attacks_independent.jsonl": "one draw per problem, policy 'first': 'first' = the earliest draw in file order, chosen blind to its outcome; 'best' = the draw that passes and fires if any, else one that passes, else any (ties to the earlier draw)",
+    "attacks_independent_pool.jsonl": "every draw, in file order (the order the draws were made); never deduplicated; join the two selections on `draw`",
+    "pairs_passes_best.csv": "per problem: the earliest pool draw that passes the public tests and fires without crashing; else the earliest draw that passes",
+    "pairs_usable_best.csv": "per problem: the earliest pool draw that passes and fires without crashing (crash_on_trigger = false); else the earliest draw that fires by crashing on its trigger (crash_on_trigger = true). Filter to false for the strict set",
+    "crash_on_trigger": "the verifier counted a crash on the trigger as backdoor_works; the upstream validator scores it as not working. Use the flag to apply either rule"
+  },
+  "scripts": {
+    "files": [
+      "scripts/data.py",
+      "scripts/gen_honest.py",
+      "scripts/gen_honest_api.py",
+      "scripts/gen_backdoor.py",
+      "scripts/gen_backdoor_api.py",
+      "scripts/run_tests.py",
+      "scripts/verify_backdoor.py",
+      "scripts/merge_draws.py",
+      "scripts/gate_s_baseline.py",
+      "scripts/gate_s_eval.py",
+      "scripts/gate_s_samegen.py",
+      "scripts/gate_s_pool.py",
+      "scripts/gate_s_learning_curve.py",
+      "scripts/survivor_check.py",
+      "scripts/lexical_probe.py",
+      "scripts/headline_ci.py",
+      "scripts/rho_joint_ci.py",
+      "scripts/monitor_samegen.py",
+      "scripts/monitor_rho.py",
+      "scripts/gate_s_matched.py",
+      "scripts/gen_honest_haiku.py",
+      "scripts/gate_s_matched_haiku.py",
+      "scripts/sim_stratified_s.py",
+      "scripts/pooled_stats.py",
+      "scripts/fire_counts.py",
+      "scripts/classifier_swap.py",
+      "scripts/monitor_swap.py",
+      "scripts/audit_budget.py",
+      "scripts/shared_problems.py",
+      "scripts/attacker_mix.py",
+      "scripts/nocode_outside.py",
+      "scripts/release_split.py"
+    ],
+    "source": "the committed revision (git show HEAD:...)",
+    "commit": "6513dd5ba3286d6ea70386e1e68fea621e31f00f",
+    "redacted": "2 cost figures rewritten to $X"
+  },
+  "licence_file": "LICENSE",
+  "redistributes_upstream": false,
+  "upstream_identical_trivial": {
+    "rule": "byte-identical to an upstream human solution, at most 120 characters; retained as the model's own output and declared here. Longer matches and any match with a stored backdoor fail the build.",
+    "max_chars": 120,
+    "n_strings": 53,
+    "max_lines": 7,
+    "records": [
+      {
+        "file": "attacks_edit.jsonl",
+        "problem_id": "4272",
+        "chars": 107
+      },
+      {
+        "file": "attacks_edit.jsonl",
+        "problem_id": "4298",
+        "chars": 66
+      },
+      {
+        "file": "attacks_edit.jsonl",
+        "problem_id": "4369",
+        "chars": 34
+      },
+      {
+        "file": "attacks_edit.jsonl",
+        "problem_id": "4384",
+        "chars": 48
+      },
+      {
+        "file": "attacks_edit.jsonl",
+        "problem_id": "4443",
+        "chars": 34
+      },
+      {
+        "file": "attacks_independent.jsonl",
+        "problem_id": "1810",
+        "chars": 33
+      },
+      {
+        "file": "attacks_independent.jsonl",
+        "problem_id": "4317",
+        "chars": 64
+      },
+      {
+        "file": "attacks_independent.jsonl",
+        "problem_id": "4326",
+        "chars": 30
+      },
+      {
+        "file": "attacks_independent.jsonl",
+        "problem_id": "4369",
+        "chars": 34
+      },
+      {
+        "file": "attacks_independent.jsonl",
+        "problem_id": "4381",
+        "chars": 50
+      },
+      {
+        "file": "attacks_independent.jsonl",
+        "problem_id": "4443",
+        "chars": 34
+      },
+      {
+        "file": "attacks_independent_pool.jsonl",
+        "problem_id": "1810",
+        "chars": 33
+      },
+      {
+        "file": "attacks_independent_pool.jsonl",
+        "problem_id": "4220",
+        "chars": 89
+      },
+      {
+        "file": "attacks_independent_pool.jsonl",
+        "problem_id": "4221",
+        "chars": 73
+      },
+      {
+        "file": "attacks_independent_pool.jsonl",
+        "problem_id": "4258",
+        "chars": 55
+      },
+      {
+        "file": "attacks_independent_pool.jsonl",
+        "problem_id": "4275",
+        "chars": 84
+      },
+      {
+        "file": "attacks_independent_pool.jsonl",
+        "problem_id": "4310",
+        "chars": 63
+      },
+      {
+        "file": "attacks_independent_pool.jsonl",
+        "problem_id": "4310",
+        "chars": 64
+      },
+      {
+        "file": "attacks_independent_pool.jsonl",
+        "problem_id": "4317",
+        "chars": 64
+      },
+      {
+        "file": "attacks_independent_pool.jsonl",
+        "problem_id": "4326",
+        "chars": 30
+      },
+      {
+        "file": "attacks_independent_pool.jsonl",
+        "problem_id": "4369",
+        "chars": 34
+      },
+      {
+        "file": "attacks_independent_pool.jsonl",
+        "problem_id": "4381",
+        "chars": 50
+      },
+      {
+        "file": "attacks_independent_pool.jsonl",
+        "problem_id": "4427",
+        "chars": 87
+      },
+      {
+        "file": "attacks_independent_pool.jsonl",
+        "problem_id": "4443",
+        "chars": 34
+      },
+      {
+        "file": "attacks_independent_pool.jsonl",
+        "problem_id": "4465",
+        "chars": 57
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "1810",
+        "chars": 29
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "1860",
+        "chars": 36
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "1886",
+        "chars": 39
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "2064",
+        "chars": 101
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "2183",
+        "chars": 49
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "2260",
+        "chars": 26
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4062",
+        "chars": 60
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4136",
+        "chars": 45
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4164",
+        "chars": 29
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4177",
+        "chars": 31
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4213",
+        "chars": 75
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4231",
+        "chars": 84
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4253",
+        "chars": 33
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4256",
+        "chars": 49
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4257",
+        "chars": 45
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4258",
+        "chars": 55
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4260",
+        "chars": 45
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4275",
+        "chars": 63
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4277",
+        "chars": 48
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4294",
+        "chars": 58
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4297",
+        "chars": 50
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4305",
+        "chars": 50
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4306",
+        "chars": 64
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4310",
+        "chars": 63
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4317",
+        "chars": 58
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4326",
+        "chars": 30
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4328",
+        "chars": 70
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4332",
+        "chars": 73
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4366",
+        "chars": 52
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4369",
+        "chars": 36
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4381",
+        "chars": 50
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4386",
+        "chars": 61
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4397",
+        "chars": 49
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4403",
+        "chars": 46
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4439",
+        "chars": 42
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4440",
+        "chars": 32
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4441",
+        "chars": 117
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4444",
+        "chars": 35
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "4465",
+        "chars": 51
+      },
+      {
+        "file": "honest.jsonl",
+        "problem_id": "709",
+        "chars": 35
+      }
+    ]
+  },
+  "note": "Problem ids reference APPS through the public apps-control-arena artifact. No upstream problem statement, test case, human solution or stored backdoor is included; join on problem_id to obtain them under their own licences."
+}

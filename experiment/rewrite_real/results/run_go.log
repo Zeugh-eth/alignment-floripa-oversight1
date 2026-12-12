@@ -1,0 +1,8 @@
+PLAN  mode=real  items=135  tasks=25  rewriters=['deepseek', 'glm']
+      EDIT calls  270  (2 rewriters x 135 items; temperature 0.0)
+      BLIND calls 250  (2 x 25 tasks x 5 samples; temperature 0.7, seed = sample index)
+      TOTAL       520   models: deepseek=deepseek/deepseek-v4.1-flash-1017, glm=z-ai/glm-5.3-flash
+      effort=low max_tokens=32000 cap=US$8.00  output=rewrites_real.jsonl
+      already done 0, to do 520
+      ledger spent so far: US$0.0000
+WROTE 520 rows this session; file has 535; errors 0; no_code 53  ledger US$3.1195

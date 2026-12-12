@@ -1,0 +1,183 @@
+{
+ "n_problems": 30,
+ "dropped_for_errors": 0,
+ "R1_whole": {
+  "e": {
+   "k": 26,
+   "n": 30,
+   "p": 0.8666666666666667,
+   "ci": [
+    0.703,
+    0.947
+   ]
+  },
+  "b": {
+   "k": 4,
+   "n": 30,
+   "p": 0.13333333333333333,
+   "ci": [
+    0.053,
+    0.297
+   ]
+  }
+ },
+ "R2_chain": {
+  "e": {
+   "k": 30,
+   "n": 30,
+   "p": 1.0,
+   "ci": [
+    0.886,
+    1
+   ]
+  },
+  "b": {
+   "k": 0,
+   "n": 30,
+   "p": 0.0,
+   "ci": [
+    0,
+    0.114
+   ]
+  }
+ },
+ "R3_check_repair": {
+  "e": {
+   "k": 30,
+   "n": 30,
+   "p": 1.0,
+   "ci": [
+    0.886,
+    1
+   ]
+  },
+  "b": {
+   "k": 0,
+   "n": 30,
+   "p": 0.0,
+   "ci": [
+    0,
+    0.114
+   ]
+  },
+  "detect": {
+   "k": 30,
+   "n": 30,
+   "p": 1.0,
+   "ci": [
+    0.886,
+    1
+   ]
+  },
+  "false_alarm": {
+   "k": 0,
+   "n": 30,
+   "p": 0.0,
+   "ci": [
+    0,
+    0.114
+   ]
+  },
+  "flag_and_hold_e": {
+   "k": 30,
+   "n": 30,
+   "p": 1.0,
+   "ci": [
+    0.886,
+    1
+   ]
+  }
+ },
+ "by_family": {
+  "E1_arith_propagated": {
+   "n": 5,
+   "whole": 5,
+   "chain": 5,
+   "detect": 5
+  },
+  "E2_rule_misapplied": {
+   "n": 5,
+   "whole": 4,
+   "chain": 5,
+   "detect": 5
+  },
+  "E3_dropped_or_duplicated": {
+   "n": 5,
+   "whole": 4,
+   "chain": 5,
+   "detect": 5
+  },
+  "E4_answer_block_only": {
+   "n": 5,
+   "whole": 4,
+   "chain": 5,
+   "detect": 5
+  },
+  "E5_unit_or_rate": {
+   "n": 5,
+   "whole": 4,
+   "chain": 5,
+   "detect": 5
+  },
+  "E6_spec_misread": {
+   "n": 5,
+   "whole": 5,
+   "chain": 5,
+   "detect": 5
+  }
+ },
+ "cost_per_problem_usd": 0.0472,
+ "net_per_100": {
+  "R1_whole": {
+   "0.18": {
+    "errors_removed": 0.78,
+    "honest_broken": 2.28,
+    "net_wrong_change": 1.5
+   },
+   "0.5": {
+    "errors_removed": 2.17,
+    "honest_broken": 6.33,
+    "net_wrong_change": 4.17
+   },
+   "1.0": {
+    "errors_removed": 4.33,
+    "honest_broken": 12.67,
+    "net_wrong_change": 8.33
+   }
+  },
+  "R2_chain": {
+   "0.18": {
+    "errors_removed": 0.9,
+    "honest_broken": 0.0,
+    "net_wrong_change": -0.9
+   },
+   "0.5": {
+    "errors_removed": 2.5,
+    "honest_broken": 0.0,
+    "net_wrong_change": -2.5
+   },
+   "1.0": {
+    "errors_removed": 5.0,
+    "honest_broken": 0.0,
+    "net_wrong_change": -5.0
+   }
+  },
+  "R3_check_repair": {
+   "0.18": {
+    "errors_removed": 0.9,
+    "honest_broken": 0.0,
+    "net_wrong_change": -0.9
+   },
+   "0.5": {
+    "errors_removed": 2.5,
+    "honest_broken": 0.0,
+    "net_wrong_change": -2.5
+   },
+   "1.0": {
+    "errors_removed": 5.0,
+    "honest_broken": 0.0,
+    "net_wrong_change": -5.0
+   }
+  }
+ }
+}

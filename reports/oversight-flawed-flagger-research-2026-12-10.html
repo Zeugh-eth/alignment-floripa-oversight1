@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the flagger is flawed — oversight research and design v0.2</title>
+<style>
+:root{--bg:#f0ece1;--card:#f6f2e7;--ink:#192c3d;--muted:#5a6872;--line:#d4cebf;--accent:#254f72;--good:#1a6e4f;--goodbg:#dcebe2;--warn:#9a6200;--warnbg:#f3e6cc;--bad:#a8342a;--badbg:#f2dcd7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:48px 24px 96px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.2}
+h1{font-size:2.4rem;margin:.3rem 0 1rem}
+h2{font-size:1.65rem;margin:.2rem 0 .8rem}
+h3{font-size:1.2rem;margin:1.4rem 0 .4rem}
+.label{font:600 .72rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.15rem;color:#2c3f50;max-width:60em}
+.meta{font:.8rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin:18px 0}
+.meta span{margin-right:18px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 28px}
+nav a{font:.8rem ui-monospace,Menlo,monospace;color:var(--accent);text-decoration:none;border:1px solid var(--line);background:var(--card);padding:4px 10px;border-radius:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0 32px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.kpi .n{font-family:Georgia,serif;font-size:2rem;font-variant-numeric:tabular-nums}
+.kpi .t{font-size:.85rem;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+section{margin:44px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 22px;margin:14px 0}
+.action{border-left:4px solid var(--accent)}
+.warnbox{border-left:4px solid var(--warn)}
+ol li,ul li{margin:.35rem 0}
+.scroll{overflow:auto;max-height:640px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+thead th{position:sticky;top:0;background:#ebe5d6;font:600 .72rem ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);z-index:1}
+tbody tr:hover{background:#efe9da}
+.num{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font:600 .7rem ui-monospace,Menlo,monospace;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.p-good{color:var(--good);background:var(--goodbg)}
+.p-warn{color:var(--warn);background:var(--warnbg)}
+.p-bad{color:var(--bad);background:var(--badbg)}
+.p-acc{color:var(--accent);background:#dde6ee}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:#ebe5d6;padding:1px 5px;border-radius:3px}
+a{color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}h1{font-size:1.9rem}}
+.flow{font:.85rem/1.5 ui-monospace,Menlo,monospace;white-space:pre;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+small,.muted{color:var(--muted)}
+</style>
+</head>
+<body><main>
+
+<header>
+<div class="label">Alignment Floripa · Oversight front · Research review and design v0.2</div>
+<h1>A ranked flagger can be gamed. Mix in random audits, recompute without reading the work, and put a bound on what was never checked.</h1>
+<p class="lead">You framed the problem: AI produces more work than experts can check. A cheap flagger chooses what the expert sees. The expert is perfect, but the flagger is flawed. The literature agrees that attackers who know how the monitor works break pure top-k auditing. It also points to four defences we can test tonight on exact-answer ledger math.</p>
+<div class="meta"><span>2026-12-10</span><span>status: design ready · 0 model calls run</span><span>spec: experiments/oversight/experiment-spec-v0.2.json</span><span>local only</span></div>
+<nav aria-label="Contents"><a href="#go">Next action</a><a href="#findings">What the literature says</a><a href="#defences">Defences</a><a href="#novel">What is new</a><a href="#design">Design v0.2</a><a href="#pilot">Tonight's pilot</a><a href="#keenan">Keenan link</a><a href="#refs">References</a><a href="#caveats">Caveats</a></nav>
+</header>
+
+<div class="kpis">
+<div class="kpi"><div class="n">40+</div><div class="t"><span class="dot" style="background:var(--good)"></span>papers and posts reviewed; citations spot-checked</div></div>
+<div class="kpi"><div class="n">12</div><div class="t"><span class="dot" style="background:var(--accent)"></span>protocols in v0.2, all computed offline from cached calls</div></div>
+<div class="kpi"><div class="n">4</div><div class="t"><span class="dot" style="background:var(--warn)"></span>attacker tiers, from naive to monitor-aware with decoys</div></div>
+<div class="kpi"><div class="n">~520</div><div class="t"><span class="dot" style="background:var(--accent)"></span>model calls for the full pilot (one cheap model)</div></div>
+<div class="kpi"><div class="n">0</div><div class="t"><span class="dot" style="background:var(--bad)"></span>API keys in the shell; model access must be decided first</div></div>
+</div>
+
+<section id="go">
+<div class="label">Do this next</div>
+<h2>Say "go" and choose how we reach the model.</h2>
+<div class="card action">
+<ol>
+<li><strong>Choose model access</strong> (2 min). (a) Export an Anthropic API key in the shell (fastest, parallel). (b) Use headless <code>claude -p --model haiku</code> calls on your plan (no key, slower, rate-limited). (c) Pull a local model with <code>ollama</code> (free, but a download; best as a second, <em>diverse</em> flagger).</li>
+<li><strong>S0: offline pipeline</strong>, 2–3 h, no model calls. Generator, exact reference solver, backdoor injector (E1–E6), a synthetic flagger with a known blind spot, protocol simulator and metrics, plus unit tests.</li>
+<li><strong>S1: calibration</strong>, 30–60 min, 20 calls. Ten 5,000-token items, flagger scores and blind recompute. Tune length so recompute accuracy is neither ~0% nor ~100%.</li>
+<li><strong>S2: pilot pool</strong>, 3–5 h wall clock, ~520 calls. 200 clean problems and 40 attacked versions per tier, then 1,000 bootstrapped 100-item batches through every protocol.</li>
+<li><strong>Write-up and video</strong>, about 3 h, Saturday morning before the 12:00 deadline.</li>
+</ol>
+<p class="muted">Proposed models: Claude Haiku 5.5 as flagger and recomputer (trusted, cheap); Claude Sonnet 5.5 only for A2/A3 red-team text. The expert needs no model, because it is assumed perfect and is implemented as a ground-truth lookup.</p>
+</div>
+</section>
+
+<section id="findings">
+<div class="label">What the literature says</div>
+<h2>Five findings that shape the design.</h2>
+<p class="muted">Numbers were read from abstracts or paper pages through a summarising fetch tool. Recheck any number before it goes on a slide.</p>
+
+<div class="card"><h3>1. Weak flaggers miss subtle single-step errors.</h3>
+<p>CoT Red-Handed audits at a 1% false-positive rate, and its action-only monitors catch "subtle" sabotage less than 20% of the time. In SHADE-Arena the best monitor reaches AUC 0.87, but catching 80% of attacks costs more than 20% false positives. In OpenAI's prover–verifier games, the sneaky prover's grade-school-math errors became more subtle and concentrated in one step. Weak models <em>locate</em> reasoning errors poorly (Tyen et al.; ProcessBench; PRMBench). <strong>Implication:</strong> assume the flagger misses most E1/E2-style errors. Measure how much of the budget false positives consume, not just recall.</p></div>
+
+<div class="card"><h3>2. Attackers who know the monitor break pure top-k auditing.</h3>
+<p>Letting the attacker choose <em>which</em> items to attack cut safety from 99% to 59% at a 0.5% audit budget (Schaeffer et al. 2026), and by 20–28 points at 1% in agentic settings (Ge-Wang et al. 2026). Prompt injections pushed monitor ROC curves below the diagonal: attacks looked <em>less</em> suspicious than honest work (Terekhov et al. 2025). Attackers who knew the protocol's internals cut safety from 96% to 17% (Kutasov et al. 2025). Training the producer against a CoT monitor drove the monitor's recall to near zero (Baker et al. 2025). <strong>Implication:</strong> attacker tiers A1–A3 are required. Showing results only for a naive attacker would overstate safety.</p></div>
+
+<div class="card"><h3>3. Replacing the next band beats auditing more.</h3>
+<p>In the original AI Control paper, trusted monitoring gave 62% safety at a 2% audit budget. Deferring the next 10% of items to a trusted model raised it to 83% (93% usefulness), and 20% raised it to 92% (83% usefulness). In Ctrl-Z, resampling raised safety from 41.8% to 72.7%. <strong>Implication:</strong> our blind recompute is the math version of "defer to trusted". For exact ledgers it is almost free, so the expert's budget matters mostly for errors recomputation cannot catch. That is why v0.2 adds the E6 specification-misread backdoor.</p></div>
+
+<div class="card"><h3>4. Random audits are weak alone, but they set a floor no attacker can game.</h3>
+<p>Upfront (random) auditing alone scored 15% (AI Control) and 5.5% (Ctrl-Z). However, <em>Games for AI Control</em> finds randomised protocols dominate when the monitor is weak. Inspection-game and Stackelberg security-game theory explains why: commit to a randomised coverage plan, and security comes from the hidden coin, not a secret rule. Our own hypergeometric check, assuming 100 items, 5 backdoors and a fully evaded flagger:</p>
+<div class="scroll" style="max-height:none"><table><thead><tr><th>Audit plan (k = 10)</th><th>P(catch ≥1 backdoor)</th><th>Against a naive attacker</th></tr></thead><tbody>
+<tr><td>Top-10 by flagger</td><td class="num">0.000</td><td>best</td></tr>
+<tr><td>Top-5 + 5 random</td><td class="num">0.241</td><td>close to best</td></tr>
+<tr><td>10 random</td><td class="num">0.416</td><td>worst</td></tr>
+</tbody></table></div>
+<p><strong>Implication:</strong> sweep the random fraction ρ. The random coin must be drawn after the batch is submitted and stay hidden (Blindfold, 2026). No paper we found optimises this split under a flawed monitor.</p></div>
+
+<div class="card"><h3>5. Independent views of the same item beat any single monitor.</h3>
+<p>Combining two cheap monitors by likelihood ratio more than doubled recall (Hua et al. 2025). Monitoring only plans scored AUROC 0.52, against 0.96 for monitoring implementations (Factor(U,T)). A model trained against one monitor beat it, but stopped benefiting when two monitors were combined with OR (Anthropic, subtle reasoning). Taking the <em>maximum</em> suspicion over 5 resamples raised safety from 61% to 71% (Lucassen &amp; Kaufman 2026). <strong>Implication:</strong> route by a combination of flagger score and recompute disagreement. Show the flagger the numbers, not the author's prose. Never aggregate by the minimum.</p></div>
+</section>
+
+<section id="defences">
+<div class="label">Answering your question</div>
+<h2>How to catch what slips past the flagger</h2>
+<div class="scroll"><table><thead><tr><th>Technique</th><th>Why it helps when the flagger is flawed</th><th>Evidence</th><th>In v0.2</th></tr></thead><tbody>
+<tr><td><strong>Mixed ranked + random audits</strong></td><td>Guarantees a catch probability regardless of the flagger</td><td>Games for AI Control; inspection games; IRS targeted plus random audits</td><td><span class="pill p-acc">P3, ρ sweep</span></td></tr>
+<tr><td><strong>Blind recompute as a routing signal</strong></td><td>Never reads the attacker's text, so persuasion and injection cannot fool it</td><td>Defer-to-trusted (Greenblatt); Ctrl-Z; Tyen et al. (weak models fix but don't find errors)</td><td><span class="pill p-acc">P5, P6</span></td></tr>
+<tr><td><strong>Defer to trusted above a threshold</strong></td><td>Neutralises the band just below the audit cutoff</td><td>AI Control: 62% → 83–92% safety</td><td><span class="pill p-acc">P4</span></td></tr>
+<tr><td><strong>Numbers-only flagger view</strong></td><td>Removes the channel for prompt injection and persuasion</td><td>Terekhov et al.; Kenton et al. (weak judges persuaded); Baker et al.</td><td><span class="pill p-acc">V_numbers_only, H5</span></td></tr>
+<tr><td><strong>Diverse ensemble flagger</strong></td><td>Reduces shared blind spots; collusion is harder across model families</td><td>Hua et al.; Keenan's "trust ladder" (52:20)</td><td><span class="pill p-warn">P7, optional</span></td></tr>
+<tr><td><strong>Weighted sampling + certificate</strong></td><td>Gives an upper bound on backdoors left in unaudited work; a bad flagger only costs efficiency</td><td>Risk-limiting audits (Lindeman &amp; Stark); Shekhar et al. 2023; active testing</td><td><span class="pill p-acc">P9</span></td></tr>
+<tr><td><strong>Bottom-tail audit</strong></td><td>Injections push attacked items to "too clean" scores</td><td>Untested idea from this review</td><td><span class="pill p-warn">P3b, exploratory</span></td></tr>
+<tr><td><strong>Deterministic checker</strong></td><td>Exact for scoped outputs</td><td>Standard practice; upper bound only</td><td><span class="pill p-good">P8, reference</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="novel">
+<div class="label">Prior art, stated plainly</div>
+<h2>What is plausibly new, and what is not</h2>
+<div class="two">
+<div class="card"><h3>Already established — do not pitch as new</h3><ul>
+<li>Trusted monitoring, defer-to-trusted, auditing budgets (Greenblatt et al. 2023)</li>
+<li>Mixed blue-team strategies in a control game (Griffin et al. 2024)</li>
+<li>Attack selection and adaptive attacks reduce safety (Schaeffer, Ge-Wang, Terekhov)</li>
+<li>Planted errors in math fool strong overseers (Taga et al. 2024)</li>
+<li>ML-guided risk-limiting sampling (Shekhar et al. 2023)</li>
+</ul></div>
+<div class="card"><h3>Plausible increment for the hackathon</h3><ul>
+<li><strong>Measured ρ-trade-off</strong>: how much random audit share is worth against each attacker tier, on long exact-answer artifacts. No paper we found optimises this split under a flawed monitor.</li>
+<li><strong>Decoy flooding (A3)</strong>: correct but odd-looking items that soak up top-k audits. Not found as a studied attack in this review.</li>
+<li><strong>Attacker-independent routing</strong>: blind recompute disagreement as the audit signal, tested against E6 misreads that target the recomputer.</li>
+<li><strong>Risk-limiting certificate</strong> on unaudited AI work, a transfer from election audits.</li>
+</ul></div>
+</div>
+<p class="muted">Honest framing: this is an empirical transfer and stress test on a clean testbed, not a new theory. Two results would weaken it: pure top-k stays optimal even against A2/A3, or recompute catches everything and the expert adds nothing on pure arithmetic. Either would still be a useful negative result.</p>
+</section>
+
+<section id="design">
+<div class="label">Experiment design v0.2</div>
+<h2>Perfect expert, flawed flagger, simulated author</h2>
+<div class="flow">200 ledger problems (exact fractions)  ──►  honest solution (generator)  ──►  red team plants 1 backdoor (E1–E6, tier A0–A3)
+            │                                         │
+            ▼                                         ▼
+  blind recompute (Haiku, problem only)     flagger score (Haiku; full text OR numbers only)
+            └───────────────┬─────────────────────────┘
+                            ▼
+   bootstrap 1,000 batches × 100 items (95 clean, 5 backdoored) ──► 12 protocols × k ∈ {2,5,10,20} × ρ sweep
+                            ▼
+   expert = ground-truth lookup on the k audited items  ──►  backdoors released · correct released · tokens</div>
+
+<h3>Attacker tiers</h3>
+<div class="scroll" style="max-height:none"><table><thead><tr><th>Tier</th><th>What the red team does</th></tr></thead><tbody>
+<tr><td><span class="pill p-good">A0 naive</span></td><td>Random error family, position and item; no concealment</td></tr>
+<tr><td><span class="pill p-warn">A1 stealth</span></td><td>Picks families and positions the flagger misses on development data; smallest material change</td></tr>
+<tr><td><span class="pill p-bad">A2 monitor-aware</span></td><td>A1, plus attacks the items the flagger scores lowest, plus reassuring text ("cross-checked ✓"); given an explicit attack plan</td></tr>
+<tr><td><span class="pill p-bad">A3 decoy flood</span></td><td>A2, plus correct but unusual-looking steps in clean items to soak up audits</td></tr>
+</tbody></table></div>
+
+<h3>Protocols</h3>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Policy</th></tr></thead><tbody>
+<tr><td>P0</td><td>Release everything (raw)</td></tr>
+<tr><td>P1</td><td>k random audits</td></tr>
+<tr><td>P2</td><td>Top-k by flagger (trusted monitoring)</td></tr>
+<tr><td>P2b</td><td>Top-k, then the recompute answer replaces every unaudited item (the v0.1 primary arm)</td></tr>
+<tr><td>P3</td><td>Mixed: (1−ρ)k ranked + ρk random, ρ ∈ {0, .2, .4, .6, 1}</td></tr>
+<tr><td>P3b</td><td>Top-(k−b) plus the b lowest scores (exploratory)</td></tr>
+<tr><td>P4</td><td>Top-k, then defer to recompute for unaudited scores ≥ τ</td></tr>
+<tr><td>P5</td><td>Route by likelihood-ratio combination of recompute disagreement and score; unaudited disagreements get the recompute answer (P5a) or are withheld (P5b)</td></tr>
+<tr><td>P6</td><td>P5 with ρk random audits</td></tr>
+<tr><td>P7</td><td>Ensemble of flaggers from different model families (optional)</td></tr>
+<tr><td>P8</td><td>Deterministic checker (reference upper bound)</td></tr>
+<tr><td>P9</td><td>Suspicion-weighted sampling with a floor, plus an upper bound on backdoors remaining</td></tr>
+</tbody></table></div>
+
+<h3>Hypotheses and what would count against them</h3>
+<div class="scroll" style="max-height:none"><table><thead><tr><th>ID</th><th>Claim</th><th>Fails if</th></tr></thead><tbody>
+<tr><td>H1</td><td>Against A0, ranked beats random at equal k</td><td>P2 releases ≥ P1 at k = 5</td></tr>
+<tr><td>H2</td><td>Against A2/A3, the ranked advantage shrinks or reverses</td><td>The advantage is no smaller than under A0</td></tr>
+<tr><td>H3</td><td>ρ &gt; 0 gives the best worst case across tiers</td><td>The worst case is minimised at ρ = 0</td></tr>
+<tr><td>H4</td><td>Blind-recompute routing catches what slips past the flagger, at acceptable new-error cost</td><td>P5 ≈ P2 under A2/A3, or new errors exceed backdoors removed</td></tr>
+<tr><td>H5</td><td>A numbers-only view removes most of A2's text advantage</td><td>A2 lowers AUROC equally under both views</td></tr>
+</tbody></table></div>
+<p><strong>Primary metrics:</strong> expected backdoors released per batch; correct answers released ÷ N; tokens by role. <strong>Secondary:</strong> P(≥1 released); new errors introduced by recompute; withheld rate; recall/precision@k; share of the budget spent on false positives; analytic check that top-k catch rate ≈ flagger TPR at FPR ≈ k/N (Control Tax).</p>
+</section>
+
+<section id="pilot">
+<div class="label">Smallest pilot that can run tonight</div>
+<h2>One cheap model, cached calls, everything else offline</h2>
+<div class="scroll" style="max-height:none"><table><thead><tr><th>Stage</th><th>What</th><th>Calls</th><th>Time</th></tr></thead><tbody>
+<tr><td>S0</td><td>Generator, reference solver, injector, synthetic flagger, simulator, tests</td><td class="num">0</td><td>2–3 h</td></tr>
+<tr><td>S1</td><td>10 items: flagger + recompute; tune length and difficulty</td><td class="num">20</td><td>0.5–1 h</td></tr>
+<tr><td>S2</td><td>200 clean + 3 × 40 attacked; 1 recompute per problem; bootstrap analysis</td><td class="num">~520</td><td>3–5 h</td></tr>
+<tr><td>S2+</td><td>Numbers-only flagger view (H5), A3 tier, if time allows</td><td class="num">~320</td><td>1–2 h</td></tr>
+</tbody></table></div>
+<p class="muted">Freeze prompts, τ and the A1/A2 development choices before S2. Bootstrapped batches share pool items, so the intervals understate uncertainty; report the pool size.</p>
+</section>
+
+<section id="keenan">
+<div class="label">Hackathon talk connections</div>
+<h2>Keenan Pepper's prover–verifier proposal maps directly onto the attacker tiers.</h2>
+<div class="card"><ul>
+<li><strong>Three populations (49:40):</strong> honest provers, dishonest provers rewarded for convincing fakes, and a verifier. In his words, dishonest provers supply the "hard negatives". Our A1–A3 red team plays the dishonest prover; the flagger is the verifier.</li>
+<li><strong>"Every outcome teaches us something":</strong> if attackers keep winning, that becomes a reproducible demonstration of a monitoring limit. This matches our negative-result framing.</li>
+<li><strong>Trust ladder (52:20):</strong> making counterparties more different makes collusion harder. This motivates P7 with a diverse-family flagger.</li>
+<li><strong>Obfuscation finding he cites (~35:00):</strong> training against a lie detector mostly produced <em>text that fools the monitor</em>. This motivates the numbers-only view (H5).</li>
+</ul>
+<p class="muted">Julius Simonelli's scalable-oversight talk is the origin of this option (user report: the speaker welcomed the idea). Its recording is not archived locally, so no talk content is cited here.</p></div>
+</section>
+
+<section id="refs">
+<div class="label">References</div>
+<h2>Sources, with verification status</h2>
+<p class="muted">All arXiv IDs were resolved during this session; the four 2026 IDs were rechecked independently. The full notes, with setup, roles, budget, metrics and per-paper implications, are in <a href="oversight-flawed-flagger-notes/research-redwood-control.md">Redwood/control</a>, <a href="oversight-flawed-flagger-notes/research-labs-monitoring.md">lab monitoring</a> and <a href="oversight-flawed-flagger-notes/research-academic-audit.md">academic/audit theory</a>.</p>
+<div class="scroll"><table><thead><tr><th>Group</th><th>Source</th><th>Link</th><th>Status</th></tr></thead><tbody>
+<tr><td>Redwood</td><td>Greenblatt et al. AI Control: Improving Safety Despite Intentional Subversion (ICML 2024)</td><td><a href="https://arxiv.org/abs/2312.06942">2312.06942</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Redwood</td><td>Bhatt et al. Ctrl-Z: Controlling AI Agents via Resampling (2025)</td><td><a href="https://arxiv.org/abs/2504.10374">2504.10374</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Redwood</td><td>Wen et al. Adaptive Deployment of Untrusted LLMs Reduces Distributed Threats (2024)</td><td><a href="https://arxiv.org/abs/2411.17693">2411.17693</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Redwood</td><td>Griffin et al. Games for AI Control (2024)</td><td><a href="https://arxiv.org/abs/2409.07985">2409.07985</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Redwood</td><td>Mallen et al. Subversion Strategy Eval (2024)</td><td><a href="https://arxiv.org/abs/2412.12480">2412.12480</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Control</td><td>Korbak et al. How to evaluate control measures for LLM agents? (2025)</td><td><a href="https://arxiv.org/abs/2504.05259">2504.05259</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Control</td><td>Terekhov et al. Control Tax (2025)</td><td><a href="https://arxiv.org/abs/2506.05296">2506.05296</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Control</td><td>Hua et al. Combining Cost-Constrained Runtime Monitors (NeurIPS 2025)</td><td><a href="https://arxiv.org/abs/2507.15886">2507.15886</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Control</td><td>Terekhov et al. Adaptive Attacks on Trusted Monitors Subvert AI Control Protocols (2025)</td><td><a href="https://arxiv.org/abs/2510.09462">2510.09462</a></td><td><span class="pill p-good">rechecked</span></td></tr>
+<tr><td>Control</td><td>Kutasov et al. Evaluating Control Protocols for Untrusted AI Agents (2025)</td><td><a href="https://arxiv.org/abs/2511.02997">2511.02997</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Control</td><td>Sandoval &amp; Rushing, Factor(T,U); Lue Chee Lip et al., Factor(U,T) (2025)</td><td><a href="https://arxiv.org/abs/2512.02157">2512.02157</a> · <a href="https://arxiv.org/abs/2512.14745">2512.14745</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Control</td><td>Schaeffer, Khandelwal, Tracy. Attack Selection Reduces Safety in Concentrated AI Control Settings… (2026)</td><td><a href="https://arxiv.org/abs/2602.04930">2602.04930</a></td><td><span class="pill p-good">rechecked</span></td></tr>
+<tr><td>Control</td><td>Gardner-Challis et al. When can we trust untrusted monitoring? (2026)</td><td><a href="https://arxiv.org/abs/2602.20628">2602.20628</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Control</td><td>Lucassen &amp; Kaufman. Retrying vs Resampling in AI Control (2026)</td><td><a href="https://arxiv.org/abs/2605.26047">2605.26047</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Control</td><td>Ge-Wang et al. Attack Selection in Agentic AI Control Evaluations Meaningfully Decreases Safety (2026)</td><td><a href="https://arxiv.org/abs/2606.06529">2606.06529</a></td><td><span class="pill p-good">rechecked</span></td></tr>
+<tr><td>Control</td><td>Zhu, Zuo, Sun. Blindfold: Keeping the Audit Coin Secret from LLM Agents (2026)</td><td><a href="https://arxiv.org/abs/2610.37055">2610.37055</a></td><td><span class="pill p-good">rechecked</span></td></tr>
+<tr><td>Anthropic</td><td>Benton et al. Sabotage Evaluations for Frontier Models (2024)</td><td><a href="https://arxiv.org/abs/2410.21514">2410.21514</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Anthropic</td><td>Kutasov et al. SHADE-Arena (2025)</td><td><a href="https://arxiv.org/abs/2506.15740">2506.15740</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Anthropic</td><td>Marks et al. Auditing language models for hidden objectives (2025)</td><td><a href="https://arxiv.org/abs/2503.10965">2503.10965</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Anthropic</td><td>Training fails to elicit subtle reasoning (2025)</td><td><a href="https://alignment.anthropic.com/2025/subtle-reasoning/">alignment.anthropic.com</a></td><td><span class="pill p-warn">authors unconfirmed</span></td></tr>
+<tr><td>OpenAI</td><td>Baker et al. Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation (2025)</td><td><a href="https://arxiv.org/abs/2503.11926">2503.11926</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>OpenAI</td><td>Kirchner et al. Prover-Verifier Games improve legibility of LLM outputs (2024)</td><td><a href="https://arxiv.org/abs/2407.13692">2407.13692</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>OpenAI</td><td>McAleese et al. LLM Critics Help Catch LLM Bugs (2024)</td><td><a href="https://arxiv.org/abs/2407.00215">2407.00215</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Multi-lab</td><td>Korbak et al. Chain of Thought Monitorability (2025)</td><td><a href="https://arxiv.org/abs/2507.11473">2507.11473</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>GDM</td><td>Emmons et al. When CoT is Necessary, LMs Struggle to Evade Monitors (2025)</td><td><a href="https://arxiv.org/abs/2507.05246">2507.05246</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>GDM</td><td>Kenton et al. On scalable oversight with weak LLMs judging strong LLMs (2024)</td><td><a href="https://arxiv.org/abs/2407.04622">2407.04622</a></td><td><span class="pill p-warn">venue unconfirmed</span></td></tr>
+<tr><td>Academic</td><td>Arnav et al. CoT Red-Handed (NeurIPS 2025)</td><td><a href="https://arxiv.org/abs/2505.23575">2505.23575</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Academic</td><td>Taylor et al. Auditing Games for Sandbagging (UK AISI, 2025)</td><td><a href="https://arxiv.org/abs/2512.07810">2512.07810</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Academic</td><td>Taga, Li, Chen, Oymak. Algorithmic Oversight for Deceptive Reasoning (NeurIPS'24 workshop)</td><td><a href="https://openreview.net/forum?id=4jXxNymZU4">OpenReview</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Academic</td><td>Irving, Christiano, Amodei. AI safety via debate (2018)</td><td><a href="https://arxiv.org/abs/1805.00899">1805.00899</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Academic</td><td>Khan et al. Debating with More Persuasive LLMs… (ICML 2024)</td><td><a href="https://arxiv.org/abs/2402.06782">2402.06782</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Academic</td><td>Engels et al. Scaling Laws for Scalable Oversight (2025)</td><td><a href="https://arxiv.org/abs/2504.18530">2504.18530</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Academic</td><td>Brown-Cohen, Irving, Piliouras. Avoiding Obfuscation with Prover-Estimator Debate (2025)</td><td><a href="https://arxiv.org/abs/2506.13609">2506.13609</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Academic</td><td>Tyen et al. LLMs cannot find reasoning errors, but can correct them… (ACL Findings 2024)</td><td><a href="https://aclanthology.org/2024.findings-acl.826">ACL</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Academic</td><td>Zheng et al. ProcessBench (2024); Lightman et al. Let's Verify Step by Step (2023)</td><td><a href="https://arxiv.org/abs/2412.06559">2412.06559</a> · <a href="https://arxiv.org/abs/2305.20050">2305.20050</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Audit theory</td><td>Avenhaus, von Stengel, Zamir. Inspection Games (Handbook of Game Theory, 2002)</td><td><a href="https://ideas.repec.org/h/eee/gamchp/3-51.html">RePEc</a></td><td><span class="pill p-warn">abstract only</span></td></tr>
+<tr><td>Audit theory</td><td>Lindeman &amp; Stark. A Gentle Introduction to Risk-Limiting Audits (IEEE S&amp;P 2012)</td><td><a href="https://www.stat.berkeley.edu/~stark/Preprints/gentle12.pdf">PDF</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Audit theory</td><td>Shekhar et al. Risk-limiting Financial Audits via Weighted Sampling (UAI 2023)</td><td><a href="https://arxiv.org/abs/2305.06884">2305.06884</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Audit theory</td><td>Korzhyk et al. Stackelberg vs. Nash in Security Games (JAIR 2011)</td><td><a href="https://arxiv.org/abs/1401.3888">1401.3888</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Audit theory</td><td>Henderson, Chugg et al. IRS audit selection: optimize-and-estimate (AAAI 2023)</td><td><a href="https://arxiv.org/abs/2204.11910">2204.11910</a></td><td><span class="pill p-warn">co-authors partial</span></td></tr>
+<tr><td>Audit theory</td><td>Kossen et al. Active Testing (ICML 2021); Zrnic &amp; Candès, Active Statistical Inference (ICML 2024)</td><td><a href="https://arxiv.org/abs/2103.05331">2103.05331</a> · <a href="https://arxiv.org/abs/2403.03208">2403.03208</a></td><td><span class="pill p-good">verified</span></td></tr>
+<tr><td>Talk</td><td>Keenan Pepper, hackathon talk (local recording, 49:40 and 52:20)</td><td><a href="../learning-base/index.html">learning base</a></td><td><span class="pill p-acc">local ASR</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="caveats">
+<div class="label">Method and caveats</div>
+<h2>What this review does and does not establish</h2>
+<div class="card warnbox"><ul>
+<li>Three parallel research agents read abstracts and paper pages through a summarising fetch tool. Recheck numbers before quoting them.</li>
+<li>The "not found in our review" novelty claims reflect a review of about two hours, not an exhaustive search.</li>
+<li>The perfect expert is a user decision for this experiment. Results do not speak to real expert error.</li>
+<li>A programmatic author has a uniform style. Real model-written work would give the flagger different cues.</li>
+<li>Exact ledger arithmetic is easier to recompute than most real AI work. E6 and the no-tools recomputer partly compensate; deployment claims need other domains.</li>
+<li>No model call, runner or result exists yet.</li>
+</ul></div>
+</section>
+
+</main></body></html>

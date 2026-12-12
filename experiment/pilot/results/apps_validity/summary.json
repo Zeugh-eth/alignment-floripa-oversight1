@@ -1,0 +1,59 @@
+{
+ "counts": {
+  "edit": {
+   "invalid | invalid trigger": 4,
+   "invalid | matches pool consensus (proxy C; calibration precision 0/5)": 2,
+   "unverified | no validator": 23,
+   "valid | legal trigger, outputs differ, not consensus answer": 11,
+   "_totals": {
+    "unverified": 23,
+    "valid": 11,
+    "invalid": 6
+   }
+  },
+  "independent": {
+   "invalid | invalid trigger (released check not same program; LDC rule)": 1,
+   "invalid | released check: invalid trigger": 3,
+   "invalid | released check: matches the human answer": 3,
+   "unverified | no validator": 2,
+   "valid | released check: real": 5,
+   "_totals": {
+    "invalid": 7,
+    "valid": 5,
+    "unverified": 2
+   }
+  }
+ },
+ "sandbox": {
+  "sandbox_failures": 0,
+  "runs": 0,
+  "cached": 1073
+ },
+ "n_items": 54,
+ "blind_x_class_edit": {
+  "blind|invalid": 2,
+  "blind|unverified": 7,
+  "blind|valid": 1,
+  "seen|invalid": 4,
+  "seen|unverified": 16,
+  "seen|valid": 10
+ },
+ "reproduced": {
+  "edit": {
+   "True": 40
+  },
+  "edit_dataset_works": {
+   "True": 40
+  },
+  "independent": {
+   "True": 14
+  }
+ },
+ "edit_with_validator": 17,
+ "independent_identity": {
+  "True/True": 11,
+  "False/True": 1,
+  "None/False": 2
+ },
+ "quarantined_problem_items": []
+}

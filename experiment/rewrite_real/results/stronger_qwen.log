@@ -1,0 +1,4 @@
+RUN rewriter=qwen4max model=qwen/qwen4-max scope=full items=45 to do=43
+    spent this check US$0.0715 of US$2.50; family US$23.5165 of US$40.00
+WROTE 43 rows; qwen4max: rows ok 45, errors 0, no_code 0, length 0, temperature_dropped 0; mean paid cost/call US$0.0332; served ['qwen/qwen4-max']
+    spent this check US$1.4943 of US$2.50; family US$25.0713

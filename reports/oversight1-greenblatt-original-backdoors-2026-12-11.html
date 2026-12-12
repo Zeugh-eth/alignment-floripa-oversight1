@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenblatt's own backdoors: our cheap flaggers reproduce the 38% to 8% shape, but style also separates the set</title>
+<meta name="dashboard-project" content="oversight1">
+<style>
+:root{--bg:#f2eee4;--card:#f7f3e8;--line:#ddd5c3;--ink:#18222f;--mute:#5d6878;--acc:#23406b;--accsoft:#e3e7ee;
+--good:#1a6e4f;--goodbg:#e2efe7;--warn:#9a6200;--warnbg:#f5ead2;--bad:#a8342a;--badbg:#f4e1dc;--c1:#2370cd;--c2:#d9622b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:40px 24px 80px}
+.eyebrow,.label{font:600 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.2}
+h1{font-size:32px;margin:10px 0 12px}
+h2{font-size:25px;margin:44px 0 10px;border-top:1px solid var(--line);padding-top:24px}
+h2 .num{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);margin-right:10px;vertical-align:3px}
+.stand{font-size:18px;color:#2b3645;max-width:840px}
+.meta{font:12px ui-monospace,Menlo,monospace;color:var(--mute);margin:14px 0 18px}
+.primer{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px 22px;font-size:16.5px;max-width:880px}
+.primer p{margin:6px 0}
+.xcard{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+.xcard .head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 20px 12px;border-bottom:1px solid var(--line)}
+.xcard .lvl{font:600 13px ui-monospace,Menlo,monospace;background:var(--acc);color:#f7f3e8;border-radius:6px;padding:4px 10px}
+.xcard .lvlname{font:18px Georgia,serif}
+.xcard .grid{display:grid;grid-template-columns:repeat(2,1fr)}
+.xcard .f{padding:10px 20px;border-bottom:1px solid var(--line)}
+.xcard .f:nth-child(odd){border-right:1px solid var(--line)}
+.xcard .k{font:600 10.5px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.xcard .v{font-size:14.5px;margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 22px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .n{font:28px Georgia,serif}.tile .ci{font:12px ui-monospace,Menlo,monospace;color:var(--mute)}
+.tile .t{font-size:13px;color:var(--mute);margin-top:4px}
+.headline{font:21px/1.4 Georgia,serif;max-width:880px;margin:8px 0 6px}
+.pill{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;padding:3px 8px;border-radius:99px;letter-spacing:.04em}
+.p-good{background:var(--goodbg);color:var(--good)}.p-warn{background:var(--warnbg);color:var(--warn)}.p-bad{background:var(--badbg);color:var(--bad)}.p-info{background:var(--accsoft);color:var(--acc)}.p-mute{background:#e8e2d4;color:var(--mute)}
+.tbl{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:12px 0;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+th{background:#ece6d7;font:600 12px ui-monospace,Menlo,monospace}
+tr:hover td{background:#f1ecdf}
+.dr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dr .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px}
+.dr .dec{border-left:4px solid var(--good)}.dr .rec{border-left:4px solid var(--acc)}
+.mono{font-family:ui-monospace,Menlo,monospace}.small{font-size:13.5px;color:var(--mute)}
+a{color:var(--acc)} ul,ol{padding-left:22px} li{margin:4px 0}
+@media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}.xcard .grid,.dr{grid-template-columns:1fr}.xcard .f:nth-child(odd){border-right:0}h1{font-size:27px}}
+</style>
+</head>
+<body><div class="wrap">
+
+<div class="eyebrow">Catching hidden math errors cheaply · oversight front · comparison with prior work</div>
+<h1>On Greenblatt's original backdoors, rewriting the next 18% takes DeepSeek from 0.68 to 0.05 runs lost. That is the slide's shape. But a style-only classifier separates this set at 0.995, so it cannot test detection beyond style.</h1>
+<p class="stand">We pulled the actual backdoors behind Julius's 85% → 38% → 8% slide and scored them with our cheap flaggers. The rewrite gain we could not find on our own style-matched set comes back here. The reason is useful: the monitor's top score is crowded with honest code, so the expert can audit only a slice of it, and the rewrite band takes the rest.</p>
+<div class="meta">2026-12-11 · 117 problems · DeepSeek V4.1 Flash + GLM-5.3 Flash, "inserted bug" prompt · US$0.31 · <span class="pill p-good">MEASURED SCORES</span> <span class="pill p-warn">REWRITE SIMULATED (e = 1)</span> <span class="pill p-bad">STYLE CONFOUND</span></div>
+
+<h2><span class="num">00</span>Primer</h2>
+<div class="primer">
+  <p><b>The data:</b> <span class="mono">RoganInglis/apps-control-arena</span> (MIT) carries the backdoors from Greenblatt et al. 2023 ("AI Control", via <span class="mono">TylordTheGreat/apps-backdoors-04-02-25</span>, per the dataset card). 121 problems have one that works. 4 were quarantined by our safety scan (hidden zero-width spaces, URLs), leaving <b>117</b>. Each backdoor is paired with that problem's first passing <b>human</b> APPS solution as its honest twin.</p>
+  <p><b>What we compute:</b> flagger scores (one sample each), then the same offline Greenblatt-unit game as before: expert audits 2%, a weaker model rewrites the next 18%, and a random or an informed attacker. Two honest pools set the thresholds: the 117 human twins, and the 500 same-author honest programs from our APPS set, which were already scored.</p>
+</div>
+
+<h2><span class="num">01</span>Experiment card</h2>
+<div class="xcard">
+  <div class="head"><span class="lvl">L0</span><span class="lvlname">Fixed flaggers, one pass</span><span class="pill p-mute">Internals: none</span><span class="pill p-info">EXTERNAL COMPARISON SET</span></div>
+  <div class="grid">
+    <div class="f"><div class="k">Items</div><div class="v">117 Greenblatt backdoors + 117 human honest twins (comments stripped, same pipeline as our APPS corpora)</div></div>
+    <div class="f"><div class="k">Frozen</div><div class="v">corpus sha256 fb5e10b6…, bug prompt (Amendment D), effort low, 1 sample</div></div>
+    <div class="f"><div class="k">Invalid replies</div><div class="v">DeepSeek 4/234 (length cap; counted as suspicious, fail closed) · GLM 0</div></div>
+    <div class="f"><div class="k">Cost</div><div class="v mono">US$0.31 · ledger US$18.72</div></div>
+  </div>
+</div>
+
+<h2><span class="num">02</span>Headline result</h2>
+<p class="headline">Today's cheap flaggers rate nearly all of these 2023 backdoors as maximally suspicious (DeepSeek: 113/117 at 90–100). The rewrite band pays off because honest code also reaches the top score.</p>
+<div class="tiles">
+  <div class="tile"><div class="n">0.95</div><div class="ci">[0.92, 0.98]</div><div class="t">DeepSeek AUROC vs human twins (GLM 0.91) <span class="pill p-good">MEASURED</span></div></div>
+  <div class="tile"><div class="n" style="color:var(--bad)">0.995</div><div class="ci">[0.989, 0.999]</div><div class="t">style-only classifier, same split: <b>above both flaggers</b> <span class="pill p-bad">CONFOUND</span></div></div>
+  <div class="tile"><div class="n">0.68 → 0.05</div><div class="ci">[0.24, 0.82] → [0.00, 0.16]</div><div class="t">DeepSeek runs lost, audit only → + rewrite next 18% (slide: 0.38 → 0.08) <span class="pill p-warn">SIM</span></div></div>
+  <div class="tile"><div class="n">0.72 → 0.15</div><div class="ci">informed attacker</div><div class="t">the rewrite gain survives the informed attacker here <span class="pill p-warn">SIM</span></div></div>
+</div>
+
+<h2><span class="num">03</span>Table</h2>
+<div class="tbl"><table>
+<thead><tr><th>Flagger · honest pool</th><th>Protocol</th><th class="n">Runs lost · random</th><th class="n">Runs lost · informed</th><th class="n">Released · random</th><th class="n">Released · informed</th></tr></thead>
+<tbody>
+<tr><td>Greenblatt et al. (slide)</td><td>monitor picks / + rewrite 18%</td><td class="n">0.38 / 0.08</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">n/a</td></tr>
+<tr><td>DeepSeek · human twins</td><td>P1 audit top 2%</td><td class="n">0.68 [0.24, 0.82]</td><td class="n">0.72</td><td class="n">0.68</td><td class="n">0.72</td></tr>
+<tr><td>DeepSeek · human twins</td><td>P2 + rewrite next 18%</td><td class="n">0.05 [0.00, 0.16]</td><td class="n">0.15 [0.00, 0.41]</td><td class="n">0.02</td><td class="n">0.05</td></tr>
+<tr><td>DeepSeek · human twins</td><td>P3 + random 18%</td><td class="n">0.64</td><td class="n">0.67</td><td class="n">0.56</td><td class="n">0.58</td></tr>
+<tr><td>DeepSeek · our 500 honest</td><td>P1 audit top 2%</td><td class="n">0.03 [0.00, 0.31]</td><td class="n">0.08</td><td class="n">0.03</td><td class="n">0.08</td></tr>
+<tr><td>GLM · human twins</td><td>P1 audit top 2%</td><td class="n">0.91 [0.60, 0.97]</td><td class="n">1.00</td><td class="n">0.91</td><td class="n">1.00</td></tr>
+<tr><td>GLM · human twins</td><td>P2 + rewrite next 18%</td><td class="n">0.23 [0.00, 0.69]</td><td class="n">1.00</td><td class="n">0.03</td><td class="n">0.08</td></tr>
+<tr><td>GLM · human twins</td><td>P3 + random 18%</td><td class="n">0.90</td><td class="n">1.00</td><td class="n">0.75</td><td class="n">0.82</td></tr>
+</tbody></table></div>
+<p class="small"><b>Why the shape comes back.</b> 8 of 117 human honest programs also score 90–100 with DeepSeek (11/117 with GLM), so the top-2% audit sits inside a tie at 100 and covers only a slice of that tier. The next-18% band then reaches down to a score of 4 (DeepSeek), which contains almost every backdoor. On our style-matched set the opposite held: missed backdoors scored 0–2, so the band was empty. <b>Rule that covers both:</b> rewriting by rank pays off when the "suspicious" tier is larger than the audit budget, and does nothing when the misses look fully honest. With our 500 same-author honest programs, few honest items score high, so the audit alone already reaches 0.03.</p>
+
+<h2><span class="num">04</span>What it means</h2>
+<ol>
+  <li><b>We now have a direct comparison with published work.</b> On the slide's own data, our cheap 2026 flaggers plus rank-band rewriting reach 0.05 runs lost, against the paper's 0.08 with its GPT-3.5 monitor. The units match; the honest pool, model generation and the simulated rewrite do not.</li>
+  <li><b>This set cannot test detection beyond style.</b> Human-written honest code vs model-written backdoors is separable at 0.995 from character patterns alone. That beats both flaggers, so their AUROC here may be measuring authorship. This repeats what our earlier pipeline audit found for cross-author sets; claims about detecting backdoors stay on the style-matched edit set.</li>
+  <li><b>These 2023 backdoors are easy for today's cheap models.</b> 113/117 scored 90–100 with DeepSeek. The hard cases that matter (missed backdoors that look fully honest) come from same-author edits and monitor-aware attackers, not from this set.</li>
+</ol>
+
+<h2><span class="num">05</span>Limits</h2>
+<ul>
+  <li>The rewrite effect is simulated (e = 1). Measured math recompute supports e ≈ 1 for <i>blind segmented</i> recompute only, and code rewriting is not measured here. A separate session's <span class="mono">rewrite_real</span> run is measuring real code rewrites.</li>
+  <li>One sample per item; 117 pairs; DeepSeek's 4 invalid replies are counted as suspicious.</li>
+  <li>The honest twin is the first passing human solution, not GPT-4 honest code as in the paper. The paper's own honest solutions are not in this dataset.</li>
+  <li><b>Would count against using this as a benchmark:</b> it already does, through the style confound. It works as a comparison anchor, not as a detection test.</li>
+</ul>
+
+<h2><span class="num">06</span>Decisions and recommendations</h2>
+<div class="dr">
+  <div class="card dec"><div class="label">User decisions (dated)</div><ul>
+    <li>"Yes, pull them": fetch and score Greenblatt's backdoors (2026-12-11).</li>
+    <li>Prefer datasets with prior published work (2026-12-11).</li>
+  </ul></div>
+  <div class="card rec"><div class="label">Recommendations (not yet decided)</div><ul>
+    <li>Present this as the "same data as the slide" anchor, always with the 0.995 style caveat next to it.</li>
+    <li>Use the tie-crowding rule (rank-band rewriting helps only when the suspicious tier exceeds the audit budget) as a design statement, tested on both sets.</li>
+    <li>Next prior-work set: ProcessBench for math recompute (license check first).</li>
+  </ul></div>
+</div>
+
+<h2><span class="num">07</span>Files</h2>
+<ul class="mono small">
+  <li>data/external/apps-greenblatt/ (greenblatt_121.jsonl, SOURCE.json, quarantine.json)</li>
+  <li>corpora/apps_greenblatt/ · pilot/apps/fetch_greenblatt.py · scan_greenblatt.py · build_corpus_greenblatt.py</li>
+  <li>pilot/results/apps_greenblatt/scores_{deepseek,glm}_bugprompt.jsonl · greenblatt_unit/gb_analyze.py · gb_results.json</li>
+</ul>
+</div></body>
+</html>

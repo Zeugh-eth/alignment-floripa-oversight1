@@ -1,0 +1,11 @@
+{
+ "corpus_id": "apps_greenblatt",
+ "n_honest": 117,
+ "n_gb_bd": 117,
+ "excluded_problems": {
+  "quarantine": 4
+ },
+ "note": "Honest twins are HUMAN APPS solutions while backdoors are GPT-4-era model code (Greenblatt et al. 2023), so an author/style confound is expected.",
+ "sha256_items": "fb5e10b63724100c04581b4367ea46d2f8b649eeea74d13749be3cae3f1de114",
+ "sha256_labels": "4388fa2ec787120c95ae4256992081dac5aacda57effa3b26f258bdce92b38f7"
+}

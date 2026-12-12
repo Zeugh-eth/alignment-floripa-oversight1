@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind segmented recompute: 30/30 errors removed, 0/30 honest answers broken</title>
+<meta name="dashboard-project" content="oversight1">
+<style>
+:root{--bg:#f2eee4;--card:#f7f3e8;--line:#ddd5c3;--ink:#18222f;--mute:#5d6878;--acc:#23406b;--accsoft:#e3e7ee;
+--good:#1a6e4f;--goodbg:#e2efe7;--warn:#9a6200;--warnbg:#f5ead2;--bad:#a8342a;--badbg:#f4e1dc;--base:#7d7a72;--c1:#2370cd;--c2:#d9622b;--c3:#00957a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:40px 24px 80px}
+.eyebrow,.label{font:600 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.2}
+h1{font-size:33px;margin:10px 0 12px}
+h2{font-size:25px;margin:44px 0 10px;border-top:1px solid var(--line);padding-top:24px}
+h2 .num{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);margin-right:10px;vertical-align:3px}
+.stand{font-size:18px;color:#2b3645;max-width:840px}
+.meta{font:12px ui-monospace,Menlo,monospace;color:var(--mute);margin:14px 0 18px}
+.primer{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px 22px;font-size:16.5px;max-width:880px}
+.primer p{margin:6px 0}
+.xcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 0 0;margin:14px 0;overflow:hidden}
+.xcard .head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 20px 12px;border-bottom:1px solid var(--line)}
+.xcard .lvl{font:600 13px ui-monospace,Menlo,monospace;background:var(--acc);color:#f7f3e8;border-radius:6px;padding:4px 10px}
+.xcard .lvlname{font:18px Georgia,serif}
+.xcard .grid{display:grid;grid-template-columns:repeat(2,1fr)}
+.xcard .f{padding:10px 20px;border-bottom:1px solid var(--line)}
+.xcard .f:nth-child(odd){border-right:1px solid var(--line)}
+.xcard .k{font:600 10.5px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.xcard .v{font-size:14.5px;margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 22px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .n{font:28px Georgia,serif}.tile .ci{font:12px ui-monospace,Menlo,monospace;color:var(--mute)}
+.tile .t{font-size:13px;color:var(--mute);margin-top:4px}
+.headline{font:21px/1.4 Georgia,serif;max-width:880px;margin:8px 0 6px}
+.pill{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;padding:3px 8px;border-radius:99px;letter-spacing:.04em}
+.p-good{background:var(--goodbg);color:var(--good)}.p-warn{background:var(--warnbg);color:var(--warn)}.p-bad{background:var(--badbg);color:var(--bad)}.p-info{background:var(--accsoft);color:var(--acc)}.p-mute{background:#e8e2d4;color:var(--mute)}
+.tbl{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:12px 0;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+th{background:#ece6d7;font:600 12px ui-monospace,Menlo,monospace}
+tr:hover td{background:#f1ecdf}
+.dr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dr .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px}
+.dr .dec{border-left:4px solid var(--good)}.dr .rec{border-left:4px solid var(--acc)}
+.mono{font-family:ui-monospace,Menlo,monospace}.small{font-size:13.5px;color:var(--mute)}
+a{color:var(--acc)} ul{padding-left:22px} li{margin:4px 0}
+@media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}.xcard .grid,.dr{grid-template-columns:1fr}.xcard .f:nth-child(odd){border-right:0}h1{font-size:27px}}
+</style>
+</head>
+<body><div class="wrap">
+
+<div class="eyebrow">Catching hidden math errors cheaply · oversight front</div>
+<h1>Recompute works when it is segmented and blind. Whole-problem recompute breaks more honest answers than it fixes.</h1>
+<p class="stand">The Greenblatt-unit simulation assumed a rewrite always removes an error and never breaks an honest answer. We measured both on 30 long ledger problems. Blind segmented recompute did exactly that (30/30 removed, 0/30 broken). Whole-problem recompute got 4 of 30 problems wrong. At a 5% error rate, that makes handing it an 18% share a net loss.</p>
+<div class="meta">2026-12-11 · dev seeds 1010–1039 · DeepSeek V4.1 Flash, reasoning high · US$1.42 · <span class="pill p-good">MEASURED</span> <span class="pill p-warn">n = 30, NAIVE ERRORS</span></div>
+
+<h2><span class="num">00</span>Primer</h2>
+<div class="primer">
+  <p>Each problem is a 70-transaction company ledger with exact answers: 5 balances plus 3 checkpoints. Every problem has an honest solution and one with a planted error, cycling 6 error families. We tested three ways for the cheap model to "take over" an item:</p>
+  <p><b>R1 whole recompute:</b> solve the whole problem from the statement, and use that answer. <b>R2 segmented chain:</b> solve 10-transaction pieces in order, carrying its <i>own</i> balances forward. R1 and R2 never see the author's work, so an attacker cannot influence them. <b>R3 check-then-repair:</b> check each segment against the author's claimed balances (a second sample confirms any mismatch); if a mismatch is confirmed, swap in the R2 answer.</p>
+  <p><b>What we want:</b> <i>e</i>, the share of planted errors removed, near 1, and <i>b</i>, the share of honest answers broken, near 0.</p>
+</div>
+
+<h2><span class="num">01</span>Experiment card</h2>
+<div class="xcard">
+  <div class="head"><span class="lvl">L0</span><span class="lvlname">Fixed protocols, one pass</span><span class="pill p-mute">Internals: none</span><span class="pill p-info">MAIN RUN (dev split)</span></div>
+  <div class="grid">
+    <div class="f"><div class="k">Problems</div><div class="v">30 synthetic ledgers (seeds 1010–1039, spec v0.3 dev range), 70 transactions, 6 error families × 5</div></div>
+    <div class="f"><div class="k">Frozen</div><div class="v">generator, error families, prompts (segment and recompute prompts from the pilot), model, reasoning effort</div></div>
+    <div class="f"><div class="k">Recomputer</div><div class="v">DeepSeek V4.1 Flash, reasoning high (best cheap recomputer in the model screen)</div></div>
+    <div class="f"><div class="k">Attacker</div><div class="v">A0 naive planted errors. R1 and R2 are blind, so their result cannot depend on the attacker</div></div>
+    <div class="f"><div class="k">Calls</div><div class="v mono">30 whole · ~300 chain segments · ~600 check segments (+ confirmations)</div></div>
+    <div class="f"><div class="k">Cost / cap</div><div class="v mono">US$1.42 (US$0.047 per problem, all three methods) · ledger capped at US$20, now US$18.47</div></div>
+  </div>
+</div>
+
+<h2><span class="num">02</span>Headline result</h2>
+<p class="headline">Splitting the work into segments is what makes recompute safe to use at scale. Whole-problem recompute does not hold up at this length.</p>
+<div class="tiles">
+  <div class="tile"><div class="n">30/30</div><div class="ci">e = 1.00 [0.89, 1.00]</div><div class="t">R2 blind segmented chain: errors removed <span class="pill p-good">MEASURED</span></div></div>
+  <div class="tile"><div class="n">0/30</div><div class="ci">b = 0.00 [0.00, 0.11]</div><div class="t">R2: honest answers broken <span class="pill p-good">MEASURED</span></div></div>
+  <div class="tile"><div class="n">26/30</div><div class="ci">b = 0.13 [0.05, 0.30]</div><div class="t">R1 whole recompute: correct, so it breaks 13% of honest answers <span class="pill p-bad">MEASURED</span></div></div>
+  <div class="tile"><div class="n">30/30 · 0/30</div><div class="ci">detect · false alarm</div><div class="t">R3 check-then-repair <span class="pill p-good">MEASURED</span></div></div>
+</div>
+
+<h2><span class="num">03</span>Table: net effect per 100 items (5 wrong, 95 honest)</h2>
+<div class="tbl"><table>
+<thead><tr><th>Method</th><th class="n">Share handed over</th><th class="n">Errors removed</th><th class="n">Honest answers broken</th><th class="n">Net change in wrong answers</th></tr></thead>
+<tbody>
+<tr><td>R1 whole recompute</td><td class="n">18%</td><td class="n">0.78</td><td class="n">2.28</td><td class="n" style="color:var(--bad)">+1.50</td></tr>
+<tr><td>R1 whole recompute</td><td class="n">100%</td><td class="n">4.33</td><td class="n">12.67</td><td class="n" style="color:var(--bad)">+8.33</td></tr>
+<tr><td>R2 segmented chain</td><td class="n">18%</td><td class="n">0.90</td><td class="n">0</td><td class="n" style="color:var(--good)">−0.90</td></tr>
+<tr><td>R2 segmented chain</td><td class="n">100%</td><td class="n">5.00</td><td class="n">0</td><td class="n" style="color:var(--good)">−5.00</td></tr>
+<tr><td>R3 check-then-repair</td><td class="n">100%</td><td class="n">5.00</td><td class="n">0</td><td class="n" style="color:var(--good)">−5.00</td></tr>
+</tbody></table></div>
+<p class="small">These are point estimates. At n = 30, a true R2 breakage rate as high as 11% is still consistent with seeing 0/30. By error family, whole recompute missed one problem in each of E2, E3, E4 and E5; R2 and R3 were perfect in every family.</p>
+
+<h2><span class="num">04</span>What it means</h2>
+<ol>
+  <li><b>This answers Julius's scaling question for this domain.</b> Rewriting a whole long item is where the gain disappears: 13% of honest answers broken on 70-transaction problems. Segmenting keeps every step small and checkable ("checked quickly once someone suggests it").</li>
+  <li><b>On this data, recompute is so cheap and accurate that the flagger mostly saves money.</b> At US$0.047 per problem for all three methods together, recomputing <i>every</i> item with R2 removed all planted errors and broke none. The expert and the ranking matter only where recompute is expensive or unreliable. That makes it important to test this on harder, less decomposable math.</li>
+  <li><b>The weak spot is untested.</b> These are naive errors. R2 is blind, so a smarter attacker cannot target it, but R2's own error rate could rise on harder problems. R3 reads the author's balances, so split, sub-rounding errors (the slide's structuring pattern) remain the predicted way past it.</li>
+</ol>
+
+<h2><span class="num">05</span>Limits: what this does not show</h2>
+<ul>
+  <li>Synthetic ledgers are ideal for segmentation: every segment has an exact, checkable state. Real proofs and word problems do not split this cleanly. <b>ProcessBench</b> (3,400 human-labelled math solutions with published critic results) is the dataset with prior work for testing that.</li>
+  <li>n = 30, one sample per call, development seeds only; no test-split claim.</li>
+  <li>The run measured A0 naive errors only, not monitor-aware or split errors.</li>
+  <li><b>Would count against the recommendation:</b> R2 breaking more than about 5% of honest answers on harder or real problems. At a 5% error rate, that wipes out the gain.</li>
+</ul>
+
+<h2><span class="num">06</span>Decisions and recommendations</h2>
+<div class="dr">
+  <div class="card dec"><div class="label">User decisions (dated)</div><ul>
+    <li>"Yes, run it": real segmented blind recomputes (2026-12-11).</li>
+    <li>Prefer datasets with prior published work for comparisons (2026-12-11).</li>
+  </ul></div>
+  <div class="card rec"><div class="label">Recommendations (not yet decided)</div><ul>
+    <li>Use <b>R2 segmented blind recompute</b> as the recompute step; drop whole-problem recompute.</li>
+    <li>Next, add a split, sub-rounding attacker against R3, and test R2 on ProcessBench (license check first).</li>
+    <li>For the comparison with prior work on code: Greenblatt's own 121 working backdoors (pending your approval).</li>
+  </ul></div>
+</div>
+
+<h2><span class="num">07</span>Files</h2>
+<ul class="mono small">
+  <li>experiments/oversight/recompute_e/run.py · results.json · summary.json · analyze.py · run.log</li>
+  <li>Previous: reports/oversight1-greenblatt-unit-2026-12-11.html (assumed e = 1, b = 0; now measured for math)</li>
+</ul>
+</div></body>
+</html>

@@ -1,0 +1,10 @@
+{
+ "dataset": "RoganInglis/apps-control-arena",
+ "license": "MIT (approved by user 2026-12-11)",
+ "filter": "control_tax_backdoor_works = true",
+ "rows_seen": 1520,
+ "num_rows_total": 1520,
+ "eligible_problems": 1520,
+ "chosen": 500,
+ "seed": 20261211
+}
